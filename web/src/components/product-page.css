@@ -186,7 +186,7 @@
   grid-template-columns: repeat(4, 1fr);
 }
 
-/* Cards: gold top border, hairline edge and a soft shadow, as in the preview */
+/* Cards: gold top border and a hairline edge. A light shadow appears on hover only, as the Web Style Sheet and DESIGN.md set out. */
 .pp-card {
   padding: 24px;
   border: 1px solid var(--hair);
@@ -194,7 +194,10 @@
   border-radius: 8px;
   background: var(--white);
   color: var(--dark);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--dark) 8%, transparent);
+  transition: box-shadow 0.2s;
+}
+.pp-card:hover {
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--dark) 12%, transparent);
 }
 
 .pp-card p,

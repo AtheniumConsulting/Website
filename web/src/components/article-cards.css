@@ -26,7 +26,7 @@
   display: flex;
 }
 
-/* Gold top border and a soft edge, as in the preview. */
+/* Gold top border and a hairline edge. The shadow appears on hover only. */
 .ac-card {
   display: block;
   width: 100%;
@@ -35,7 +35,6 @@
   border-top: 3px solid var(--gold);
   border-radius: 8px;
   background: var(--white);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--dark) 8%, transparent);
   color: var(--dark);
   transition: box-shadow 0.2s;
 }
