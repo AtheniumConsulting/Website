@@ -20,7 +20,13 @@ export type IconKey =
   | "pen"
   | "package"
   | "scan"
-  | "sparkles";
+  | "sparkles"
+  | "scansearch"
+  | "wrench"
+  | "lightbulb"
+  | "usercheck"
+  | "scroll"
+  | "lock";
 
 export type EvidenceTag = "Delivered" | "Projected" | "Roadmap";
 
@@ -152,6 +158,47 @@ const icons: Record<IconKey, ReactNode> = {
       <path d="M5 18H3" />
     </>
   ),
+  scansearch: (
+    <>
+      <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="m16 16-1.9-1.9" />
+    </>
+  ),
+  wrench: (
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+  ),
+  lightbulb: (
+    <>
+      <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+      <path d="M9 18h6" />
+      <path d="M10 22h4" />
+    </>
+  ),
+  usercheck: (
+    <>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <polyline points="16 11 18 13 22 9" />
+    </>
+  ),
+  scroll: (
+    <>
+      <path d="M15 12h-5" />
+      <path d="M15 8h-5" />
+      <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+      <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </>
+  ),
 };
 
 function Icon({ name }: { name: IconKey }) {
@@ -258,7 +305,7 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
           <div className="pp-wrap">
             <p className="pp-eyebrow">Proof</p>
             <h2 className="pp-h2">{copy.proof.heading}</h2>
-            <div className="pp-grid pp-g2">
+            <div className={copy.proof.items.length === 1 ? "pp-grid pp-one" : "pp-grid pp-g2"}>
               {copy.proof.items.map((item) => (
                 <div className="pp-item" key={item.text}>
                   <p>{item.text}</p>
