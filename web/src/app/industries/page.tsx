@@ -31,6 +31,10 @@ const copy: HubCopy = {
   introduction:
     "Athenium works in three industries, and we know their operations as well as their SAP systems. Each section below shows the kind of work we have done, with no client named. Choose your industry, or talk to us about your own estate.",
   bandTone: "off",
+  heroLottie: "industries-hero",
+  // The alt text uses only phrases from the copy below. The shared panel stands for SAP, which the copy says each industry depends on.
+  heroAlt:
+    "The fuel chain from tank to bank, mining assets, fuel and spares, and FMCG delivery to the shelf, each running into SAP.",
   groups: [
     {
       cards: [

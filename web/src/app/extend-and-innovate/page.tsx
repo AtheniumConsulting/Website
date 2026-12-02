@@ -14,6 +14,10 @@ const copy: ServiceAreaCopy = {
   supportingLine:
     "Build on SAP Business Technology Platform, keep the core clean, and make your estate ready for Business AI.",
   button: "Book a Clean Core Assessment",
+  // The diagram is drawn from the approach copy. The alt text restates its line "move extensions onto SAP Business Technology Platform
+  // (SAP BTP), where they connect to the core without changing it".
+  heroLottie: "extend-and-innovate",
+  heroAlt: "Extensions on SAP Business Technology Platform connect to a clean SAP core without changing it.",
   challenge: {
     heading: "Extensions built into the core slow every upgrade",
     paragraphs: [
