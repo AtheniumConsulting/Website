@@ -57,6 +57,10 @@ export type HubCopy = {
   bandTone?: "off";
   // A quiet network canvas behind the hero, as on Home. Used by the Solutions overview.
   heroNetwork?: boolean;
+  // A flat Lottie illustration beside the hero text (Industries, issue #82). The name is the file in web/public/lottie.
+  // The alt text is read aloud, and the illustration is hidden from screen readers.
+  heroLottie?: string;
+  heroAlt?: string;
 };
 
 function Card({ card, index }: { card: HubCard; index: number }) {
@@ -95,33 +99,46 @@ function Card({ card, index }: { card: HubCard; index: number }) {
 }
 
 export function HubPage({ copy }: { copy: HubCopy }) {
+  const heroText = (
+    <>
+      <nav className="hub-crumb" aria-label="Breadcrumb">
+        {copy.crumbs.map((c) => (
+          <span key={c.href}>
+            <Link href={c.href}>{c.label}</Link>
+            <span aria-hidden="true"> / </span>
+          </span>
+        ))}
+        <span aria-current="page">{copy.current}</span>
+      </nav>
+      <p className="hub-eyebrow hub-eyebrow--dark">{copy.eyebrow}</p>
+      <h1>{copy.headline}</h1>
+      <p className="hub-lede">{copy.introduction}</p>
+      {copy.heroLink ? (
+        <p className="hub-herolink">
+          <a href={copy.heroLink.href} target="_blank" rel="noopener noreferrer">
+            {copy.heroLink.label}
+            <span aria-hidden="true"> &rarr;</span>
+            {copy.heroLink.newTabNote ? <span className="hub-sr"> {copy.heroLink.newTabNote}</span> : null}
+          </a>
+        </p>
+      ) : null}
+    </>
+  );
+
   return (
     <main id="main" className="hub-page">
       <section className={copy.heroNetwork ? "hub-dark hub-hero hub-hero--net" : "hub-dark hub-hero"}>
         {copy.heroNetwork ? <canvas className="net" aria-hidden="true"></canvas> : null}
-        <div className="hub-wrap">
-          <nav className="hub-crumb" aria-label="Breadcrumb">
-            {copy.crumbs.map((c) => (
-              <span key={c.href}>
-                <Link href={c.href}>{c.label}</Link>
-                <span aria-hidden="true"> / </span>
-              </span>
-            ))}
-            <span aria-current="page">{copy.current}</span>
-          </nav>
-          <p className="hub-eyebrow hub-eyebrow--dark">{copy.eyebrow}</p>
-          <h1>{copy.headline}</h1>
-          <p className="hub-lede">{copy.introduction}</p>
-          {copy.heroLink ? (
-            <p className="hub-herolink">
-              <a href={copy.heroLink.href} target="_blank" rel="noopener noreferrer">
-                {copy.heroLink.label}
-                <span aria-hidden="true"> &rarr;</span>
-                {copy.heroLink.newTabNote ? <span className="hub-sr"> {copy.heroLink.newTabNote}</span> : null}
-              </a>
-            </p>
-          ) : null}
-        </div>
+        {copy.heroLottie ? (
+          <div className="hub-wrap hub-split">
+            <div>{heroText}</div>
+            <div className="hub-heroart" role="img" aria-label={copy.heroAlt}>
+              <span className="lot hub-herolot" data-lot={copy.heroLottie} aria-hidden="true"></span>
+            </div>
+          </div>
+        ) : (
+          <div className="hub-wrap">{heroText}</div>
+        )}
       </section>
 
       {copy.groups.length > 0 ? (
@@ -157,7 +174,7 @@ export function HubPage({ copy }: { copy: HubCopy }) {
           </p>
         </div>
       </section>
-      {copy.heroNetwork ? <PageEffects /> : <RevealEffects />}
+      {copy.heroNetwork || copy.heroLottie ? <PageEffects /> : <RevealEffects />}
     </main>
   );
 }

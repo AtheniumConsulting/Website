@@ -16,3 +16,5 @@ The service area diagrams are drawn by `scenes_service.py`, which imports `lib.p
     python web/scripts/lottie/scenes_service.py
 
 All three use 290 as the reduced motion still frame, set in `STILL_FRAME`.
+
+`scenes_industries.py` draws the Industries hero, `industries-hero.json`, with the same `lib.py`. Run `python web/scripts/lottie/scenes_industries.py`. Its still frame is 270.

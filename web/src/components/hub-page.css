@@ -375,3 +375,28 @@ a.hub-card:hover .hub-link > span,
 .hub-hero--net .hub-wrap {
   position: relative;
 }
+
+/* A flat illustration beside the hero text (Industries). It is drawn at 560 by 300 and scales with its column.
+   Below 901px it sits under the text. The art is decoration, drawn in white and gold for the dark hero. */
+.hub-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.hub-heroart {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 560 / 300;
+}
+.hub-herolot {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 901px) {
+  .hub-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 48px;
+  }
+}
