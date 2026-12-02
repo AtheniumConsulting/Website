@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import styles from "./not-found.module.css";
+import "./state-pages.css";
 
 export const metadata: Metadata = {
   title: "Page not found | Athenium",
@@ -11,16 +11,16 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main">
-      <section className={styles.hero}>
-        <div className={styles.inner}>
-          <p className={styles.eyebrow}>Error 404</p>
-          <h1 className={styles.title}>This page could not be found.</h1>
-          <p className={styles.lede}>
+      <section className="sp-hero">
+        <div className="sp-inner">
+          <p className="sp-eyebrow">Error 404</p>
+          <h1 className="sp-title">This page could not be found.</h1>
+          <p className="sp-lede">
             The address may have changed or contain a typing error. Return to the Home page or contact the team.
           </p>
-          <div className={styles.actions}>
-            <Link className={styles.button} href="/">Back to home</Link>
-            <Link className={styles.link} href="/#contact">Contact the team</Link>
+          <div className="sp-actions">
+            <Link className="sp-button" href="/">Back to home</Link>
+            <Link className="sp-link" href="/#contact">Contact the team</Link>
           </div>
         </div>
       </section>
