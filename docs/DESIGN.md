@@ -122,7 +122,7 @@ Motion is original Lottie animation played with `lottie-web` (MIT licence). In N
 | Animation | Where |
 |---|---|
 | Rising data particles | Hero layers |
-| Orbiting clean core diagram | Home |
+| Orbiting clean core diagram | Not on Home. Kept off by decision on 2 December 2026, because the approved Home copy has no images and no orbit labels. Issue 64 stays open for the page that is later named for it. |
 | Progress track | Four phases |
 | Drawing seal | Human review step |
 | Scan line | AOP clean core diagram |
@@ -149,7 +149,7 @@ Every animation stops under `prefers-reduced-motion: reduce`, and the static sta
 
 ## Known issues to carry into the build
 
-1. The orbit diagram text is small on a phone and needs a mobile layout.
+1. The orbit diagram text is small on a phone and needs a mobile layout when a page is named for it. It is not rendered on any page today.
 2. The AOP hero layer labels are smaller than ideal on desktop.
 3. The proof row follows the hero metric pattern. The 253 and 19 steps figures need Francois to confirm (T014). Until then they are removed or tagged Projected.
 4. Dark text on the orange hover measures 3.56 to 1. The team accepts it or keeps the hover gold with an underline.

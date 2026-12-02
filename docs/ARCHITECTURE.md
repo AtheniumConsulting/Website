@@ -25,7 +25,7 @@ What exists today:
 - The header and footer are `web/src/components/site-header.tsx` and `site-footer.tsx`, rendered by `web/src/app/layout.tsx` on every page.
 - One client component, `web/src/components/page-effects.tsx`, runs the page behaviour: menu, scroll header, reveal, pointer depth, network canvas, Before and After toggle and the animation layers. Each page mounts it.
 - `web/src/lib/css-vars.ts` holds the `cv` helper that sets CSS custom properties per element.
-- Animation data is in `web/public/lottie/`, played with `lottie-web` (light SVG build). The hero photograph is in `web/public/images/`.
+- Animation data is in `web/public/lottie/`, played with `lottie-web` (light SVG build). The hero photograph is in `web/public/images/`. The hero illustrations (AOP, ePOD, WSRaaS, Industries, Extend and Innovate, Move to S/4HANA, Run and Support and the Home ground lines) are drawn by Python scripts in `web/scripts/lottie/`, which need only the standard library. Run `python web/scripts/lottie/scenes.py` and the other `scenes_*.py` files to regenerate them. The reduced motion still frame for each file is set in `STILL_FRAME` in `page-effects.tsx`. Product, hub and service area copy files set `heroLottie` and `heroAlt` to show one beside the hero text.
 
 What the launch issues still build toward. Nothing below exists until its issue is done.
 
