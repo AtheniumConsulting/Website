@@ -30,7 +30,7 @@ How work is named, written and organised in this repository.
 - Every issue title starts with its tracker ID, for example `T125 Build the design building blocks`. New work without a tracker row has no prefix until the row exists.
 - The tracker is the Website Launch Tracker (`ATH_WebsiteLaunch_Tracker_v1_0.xlsx`) in 02.Content Library / 02. Website Content in the Lighthouse.
 - The tracker Notes column records the issue number as `GH #n`. Closing an issue and marking the tracker row Done happen together.
-- Labels: `website`, `design`, `content`, `operations` for the kind of work. `m4-build`, `m5-content-load`, `m6-test` and `m7-live` for the tracker milestone. `blocked` and `needs-decision` for waiting states, and `in-progress` once work has started.
+- Labels: `website`, `design`, `content`, `operations` for the kind of work. `m4-build`, `m5-content-load`, `m6-test` and `m7-live` for the tracker milestone. `blocked` and `needs-decision` for waiting states, and `in-progress` once work has started. `page` marks the build issue for one website page, and `post-launch` marks work held until after 11 December 2026. Each `page` issue sits under tracker task T126, with content loading under T132 or T133.
 
 ## Code
 
