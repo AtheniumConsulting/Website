@@ -6,7 +6,7 @@ A short map of how the website fits together. It records what exists today and w
 
 | Part | Where | Status |
 |---|---|---|
-| Website | `web/`, Next.js with Tailwind and local Lato fonts | Home and AOP pages ported from Option 9 and on `main`. Content is sample copy |
+| Website | `web/`, Next.js with Tailwind and local Lato fonts | Option 9 build of Home and AOP on `main`, to be rebuilt from the wireframes and Web Pages. Home carries the approved Home copy |
 | Content editor | `studio/`, Sanity Studio, project `vi3hulky`, dataset `production`, host `athenium-website` | Empty schema list. Used for the Insights blog only. Page content in Sanity is parked |
 | Hosting | Vercel, with a test site (T119) | Test site exists. Production domain not yet added |
 | DNS | xneelo, records for athenium.co.za and www | Unchanged until launch day |
@@ -44,4 +44,4 @@ One article type in `studio/schemaTypes/` for the Insights blog, with the articl
 - Sanity is for the Insights blog only. Page content in Sanity is parked by the owner (2 December 2026). The enquiry destination is a shared Microsoft 365 mailbox, subject to T017.
 - Only the two website DNS records change at launch.
 - The old site stays at xneelo until hypercare ends.
-- The Option 9 design is the build target. See [DESIGN.md](./DESIGN.md).
+- Pages are built from their wireframe and the finished page in Web Pages, and Option 9 is a later review reference. See [DESIGN.md](./DESIGN.md) and [PAGE-BUILD.md](./PAGE-BUILD.md).

@@ -29,6 +29,12 @@ The owner chose design Option 9 on 2 December 2026, and Francois still records t
 
 The owner also directed that work is committed straight to `main` for now, without pull requests, so that the launch date holds. The rule in CLAUDE.md that says to use one pull request per task and never push to `main` has not been changed. Each direct commit is therefore an owner-approved exception. The owner decides when pull requests resume.
 
+## Update recorded later on 2 December 2026
+
+The owner corrected the method. Option 9 designed only Home and AOP, and its pages are not the structure for the others. The wireframes define the structure for each page type. The finished pages in the Lighthouse Web Pages folder place the approved copy on those wireframes, and they are the build target. Option 9 is applied afterwards, page by page, as a reviewed polish. The first Option 9 build of Home and AOP stays in git history as the reference.
+
+10. Build to the structure that was already defined. A design comp for two pages is not a template for the rest. Find which source owns structure, which owns copy and which owns styling before building, and keep them in that order.
+
 ## Still true
 
 - Commits use `slade-athenium`, with no Claude attribution.

@@ -1,18 +1,25 @@
 # Design: UI, UX and styling
 
-The decided design is Option 9. Its source files are in the Lighthouse, 02.Content Library / 02. Website Content / Website Design Options:
+How a page is designed, from 2 December 2026:
+
+1. **Structure comes from the wireframe for its page type.** The wireframes are in the Lighthouse, 02.Content Library / 02. Website Content / Website Wireframes. The page structure document (`ATH_WebsiteContent_PageStructure_v0_1.md`) is the authority on sections and fields. Where a wireframe differs, the page structure wins.
+2. **The build target is the finished page in Web Pages.** The folder 02.Content Library / 02. Website Content / Web Pages holds the approved copy for each page (`.md`) and a preview (`.html`) where the copy has been placed on the wireframe. A page is built to match its preview, section by section, with the copy as written. See [PAGE-BUILD.md](./PAGE-BUILD.md) for the method.
+3. **Branding is the shared brand.** Lato, the colour tokens, buttons, status tags and the accessibility rules below apply to every page. The wireframes and previews already use the same tokens.
+4. **Option 9 is a review reference, not the structure.** Design Option 9 covers Home and the AOP page only. The owner chose it as the direction for polish, and Francois likes its ideas. After the pages are built to the wireframes, each page is reviewed against Option 9 for animation, colour, styling and interaction worth applying. The review is a written proposal with screenshots for each page, and nothing is applied until the owner approves it. Product pages must not all copy the AOP page.
+
+The Option 9 source files are in 02.Content Library / 02. Website Content / Website Design Options:
 
 - `ATH_WebsiteDesign_T063_Option9_Home_v0_2.html`
 - `ATH_WebsiteDesign_T063_Option9_AOP_v0_2.html`
 - `ATH_WebsiteDesign_T063_Option9_Critique_v0_1.md`
 
-The team chose Option 9 on 2 December 2026. Francois still records the choice in the tracker under T064. The style rules come from the Athenium Web Style Sheet (`ATH_WebStyleSheet_T062_v0_2.md`), which follows the Athenium Design System. Where this document and the Option 9 files differ, the Option 9 files describe what the team saw and approved, and this document records the rules to build to. Raise any difference with the owner.
+The team chose Option 9 on 2 December 2026, and Francois still records the choice in the tracker under T064. The style rules come from the Athenium Web Style Sheet (`ATH_WebStyleSheet_T062_v0_2.md`), which follows the Athenium Design System. Where this document and the Option 9 files differ, raise the difference with the owner.
 
-Copy in the Option 9 files is sample copy. The final copy comes from the approved page text in the Lighthouse and sits in the page code. Only Insights articles come from Sanity.
+Copy in the Option 9 files is sample copy. The approved copy is in the Web Pages folder and sits in the page code. Only Insights articles come from Sanity.
 
 ## Implementation status
 
-Home and AOP are ported to Next.js and on `main`. The AOP hero overrides are scoped to `.hero.aop`, so the Home hero is unchanged. Three differences from the source files are deliberate:
+An Option 9 build of Home and AOP exists on `main`, and the Home page was reloaded with the approved Home copy on 2 December 2026 (commit `a296ef4`). The owner then changed the method. Home and AOP are rebuilt from their wireframe and Web Pages preview under the page issues, and the Option 9 build stays in git history as the reference for the review pass. The pre copy Option 9 Home is at commit `07f9071`, and the Option 9 AOP page is at commit `b79d698`. Three differences from the source Option 9 files were deliberate and are worth keeping in the review:
 
 1. The design review banner is removed, so the header sits at the top and the hero top padding is 24 pixels smaller.
 2. The Before and After script swaps only the `before` and `after` classes. The source replaced the whole class list, which removed the reveal class and hid the panel.
@@ -80,7 +87,9 @@ Lines run to 65 to 75 characters. Headings balance their line breaks.
 
 **Footer.** Dark, white logo, Talk to us, legal links, office details. Link heights are padded to a usable touch size.
 
-## Page structure in Option 9
+## Option 9 reference: Home and AOP
+
+This section records what Option 9 shows. It is the reference for the review pass, and not the structure of any page. Page structure follows the wireframes.
 
 Home page, in order:
 1. Opening view. The dusk terminal photograph from the Higgsfield folder sits behind a dark veil (`--veil` is 0.30 in the style block). The headline, a supporting line and the primary button sit over four floating layers shown at a 46 degree tilt, with rising data particles.
@@ -96,9 +105,11 @@ Home page, in order:
 
 AOP product page, in order: opening view with four floating layers, the problem, two modules on one governed platform, a governed stack, a clean core diagram with a scan line (AOP assesses a clean core and is one), what each reader gets, the evidence documented and tagged, and a closing call to action.
 
-Other pages (Solutions, Products, Industries, About, Contact, service area, short offering and legal pages) are built from the same bands, cards and buttons. Their sections and fields follow `ATH_WebsiteContent_PageStructure_v0_1.md`. Each layout is shown to the owner before it is built.
+Every other page type follows its wireframe and the page structure in `ATH_WebsiteContent_PageStructure_v0_1.md`. Option 9 supplies only the polish chosen in the review pass.
 
 ## Motion
+
+This is the Option 9 motion set. It is applied page by page in the review pass, once the owner approves it for that page. It is not part of the first build of a page.
 
 Motion is original Lottie animation played with `lottie-web` (MIT licence). In Next.js the animation data loads from separate files in `web/public/`.
 

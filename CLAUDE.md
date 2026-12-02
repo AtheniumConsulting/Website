@@ -9,7 +9,8 @@ Read the ones that apply before you start. They hold the detail that this file o
 - [docs/GUARDRAILS.md](./docs/GUARDRAILS.md) holds the limits, the control points and the content rules.
 - [docs/CONVENTIONS.md](./docs/CONVENTIONS.md) holds naming, branches, commits, code style, writing rules and the content model.
 - [docs/CONSTRAINTS.md](./docs/CONSTRAINTS.md) holds the dates, launch scope, gates, technical limits and open items.
-- [docs/DESIGN.md](./docs/DESIGN.md) holds the Option 9 UI, UX and styling decisions.
+- [docs/DESIGN.md](./docs/DESIGN.md) holds the design method, the brand styling and the Option 9 reference.
+- [docs/PAGE-BUILD.md](./docs/PAGE-BUILD.md) holds the method for building a page, with the Lighthouse source paths and the page map.
 - [docs/CICD.md](./docs/CICD.md) holds the change flow, checks, release, rollback and secrets handling.
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) holds the map of parts and data flow.
 - [BRAND.md](./BRAND.md) holds the brand values the site must carry.
@@ -19,7 +20,7 @@ The open launch work sits in GitHub issues, each titled with its Website Launch 
 ## Working
 
 - Show the owner a visual first. Keep each step small enough to react to.
-- Build nothing that the owner has not asked for. Design Option 9 is approved for the build. No CI or tests until the owner asks for them.
+- Build nothing that the owner has not asked for. Pages are built from their wireframe and their finished page in the Lighthouse Web Pages folder. Option 9 covers Home and AOP only, and is a review reference applied after a page is built. No CI or tests until the owner asks for them.
 
 ## Voice
 
