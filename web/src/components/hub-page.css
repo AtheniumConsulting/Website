@@ -104,6 +104,35 @@ body:has(.hub-page) .site {
   max-width: 680px;
 }
 
+/* Hero link (the Insights hub LinkedIn link). The preview sets it white, 14px, bold, 24px high.
+   The link is 44px high here to meet the tap target rule. The margins take back the extra 20px, so the text
+   sits where the preview puts it and the band below starts at the same height. The selector is .hub-page .hub-herolink
+   so that it outranks the .hub-page p margin above. The negative top margin adds to the 12px paragraph margin above it. */
+.hub-page .hub-herolink {
+  margin: -4px 0 2px;
+}
+.hub-herolink a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+}
+.hub-herolink a:hover {
+  text-decoration: underline;
+}
+/* Visually hidden, still read aloud */
+.hub-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* Cards */
 .hub-band {
   padding: 64px 0;
