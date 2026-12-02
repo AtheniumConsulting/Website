@@ -364,3 +364,6 @@ html[data-rv] .lvl .bar8{transform:none}}
 @media (max-width:639px){.hero.aop .stage{height:600px;margin-top:32px}}
 
 .proof3.plain .tx{font-size:20px;line-height:1.5;color:var(--dark);max-width:20em;margin:0 auto}
+
+/* Home hero fills the viewport on laptops and desktops. The content is centred in the space. */
+@media (min-width:1024px){.hero.full{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-bottom:48px}}

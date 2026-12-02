@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <>
       <main id="main">
-        <section className="hero dk">
+        <section className="hero dk full">
           <canvas className="net" aria-hidden="true"></canvas>
           <div className="glow" aria-hidden="true"></div>
           <div className="fade" aria-hidden="true"></div>
@@ -25,9 +25,6 @@ export default function Home() {
               <p className="eyebrow d">SAP BTP, S/4HANA and managed SAP</p>
               <h1><span className="w" style={cv({ "--i": 0 })}>SAP</span>{" "}<span className="w" style={cv({ "--i": 1 })}>BTP</span>{" "}<span className="w" style={cv({ "--i": 2 })}>that</span>{" "}<span className="w" style={cv({ "--i": 3 })}>works</span>{" "}<span className="w" style={cv({ "--i": 4 })}>the</span>{" "}<span className="w" style={cv({ "--i": 5 })}>way</span>{" "}<span className="w" style={cv({ "--i": 6 })}>your</span>{" "}<span className="w" style={cv({ "--i": 7 })}>industry</span>{" "}<span className="w" style={cv({ "--i": 8 })}>does.</span></h1>
               <p className="lede">Athenium builds, extends and runs SAP for Southern Africa&apos;s fuel, mining and FMCG value chains, keeping your SAP core clean.</p>
-              <div className="hbtn">
-                <a className="btn btn-gold" href="#contact">Talk to us{" "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-              </div>
             </div>
             <div className="stage" role="img" aria-label="Four layers: Business AI above extensions on SAP BTP, above the SAP core, above managed run and support. The extensions connect to the core without modifying it.">
               <div className="lot lot-beam" data-lot="beam" aria-hidden="true"></div>
