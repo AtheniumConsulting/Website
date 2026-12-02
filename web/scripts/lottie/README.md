@@ -10,3 +10,9 @@ Run it from the repository root with Python 3. It uses the standard library only
     python web/scripts/lottie/scenes.py
 
 The reduced motion still frames are 285 for AOP, 310 for ePOD and 262 for WSRaaS. They are set in `STILL_FRAME` in `web/src/components/page-effects.tsx`. Update that map if a scene changes length or timing.
+
+The service area diagrams are drawn by `scenes_service.py`, which imports `lib.py` and the helpers in `scenes.py`. It writes `move-to-s4hana.json`, `extend-and-innovate.json` and `run-and-support.json`.
+
+    python web/scripts/lottie/scenes_service.py
+
+All three use 290 as the reduced motion still frame, set in `STILL_FRAME`.

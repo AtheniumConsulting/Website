@@ -61,3 +61,28 @@
 .sa-tag-roadmap {
   background: color-mix(in srgb, var(--orange) 12%, transparent);
 }
+
+/* The hero diagram. It is drawn at 560 by 300 for the dark band and scales with its column.
+   On a small screen it sits under the text. On a wide one it sits beside it. */
+.sa-herosplit {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+@media (min-width: 901px) {
+  .sa-herosplit {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}
+.sa-heroart {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 560 / 300;
+}
+.sa-herolot {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
