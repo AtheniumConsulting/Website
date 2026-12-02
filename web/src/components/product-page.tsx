@@ -1,5 +1,6 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
+import { stagger } from "@/lib/reveal";
 import { PageEffects } from "./page-effects";
 import "./product-page.css";
 
@@ -201,9 +202,6 @@ const icons: Record<IconKey, ReactNode> = {
     </>
   ),
 };
-
-// Staggers the scroll reveal across a row of cards. The reveal itself lives in page-effects.tsx.
-const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 function Icon({ name }: { name: IconKey }) {
   return (
