@@ -18,6 +18,14 @@ Lato only. The font files are in the athenium-design skill.
 
 Use the white horizontal logo on dark surfaces and the black one on light. Never place it on gold. The logo files are in the athenium-design skill.
 
+## Imagery and icons
+
+Approved photographs only, under a dark wash from 55 to 86 percent. Otherwise the surface stays solid dark. Icons are Lucide line icons in one colour. The full rules are in [docs/DESIGN.md](./docs/DESIGN.md).
+
+## Voice
+
+Athenium is the Techno-Sage: stoic, wise, insightful and thorough. Copy is direct and evidence-led. It never over-promises. South African English, no contractions, no em dashes, no semicolons, no emoji. The full rules are in [docs/CONVENTIONS.md](./docs/CONVENTIONS.md).
+
 ## Strapline
 
 "Connected technologies meet industry expertise."
