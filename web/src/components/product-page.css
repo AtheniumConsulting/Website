@@ -178,6 +178,12 @@ body:has(.pp-page) .site {
   grid-template-columns: repeat(2, 1fr);
 }
 
+/* One proof item sits in a 720px column, as in the AOP preview. Two items use the two-column grid above. */
+.pp-one {
+  grid-template-columns: 1fr;
+  max-width: 720px;
+}
+
 .pp-g3 {
   grid-template-columns: repeat(3, 1fr);
 }
