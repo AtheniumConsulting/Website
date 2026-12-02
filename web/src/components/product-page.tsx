@@ -221,7 +221,7 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
               <p className="pp-crumb">
                 <Link href="/">Home</Link>
                 <span aria-hidden="true">/</span>
-                <Link href="/#products">Products</Link>
+                <Link href="/products">Products</Link>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">{copy.title}</span>
               </p>
