@@ -2,6 +2,20 @@
 
 Guidance for Claude Code in this repository. The repository holds notes and a bare Next.js project. Read [LESSONS.md](./LESSONS.md) before proposing any build.
 
+## Foundation documents
+
+Read the ones that apply before you start. They hold the detail that this file only summarises.
+
+- [docs/GUARDRAILS.md](./docs/GUARDRAILS.md) holds the limits, the control points and the content rules.
+- [docs/CONVENTIONS.md](./docs/CONVENTIONS.md) holds naming, branches, commits, code style, writing rules and the content model.
+- [docs/CONSTRAINTS.md](./docs/CONSTRAINTS.md) holds the dates, launch scope, gates, technical limits and open items.
+- [docs/DESIGN.md](./docs/DESIGN.md) holds the Option 9 UI, UX and styling decisions.
+- [docs/CICD.md](./docs/CICD.md) holds the change flow, checks, release, rollback and secrets handling.
+- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) holds the map of parts and data flow.
+- [BRAND.md](./BRAND.md) holds the brand values the site must carry.
+
+The open launch work sits in GitHub issues, each titled with its Website Launch Tracker task ID. The tracker stays the record for content and decisions.
+
 ## Working
 
 - Show the owner a visual first. Keep each step small enough to react to.
