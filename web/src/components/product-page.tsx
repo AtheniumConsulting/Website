@@ -1,0 +1,184 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import "./product-page.css";
+
+// The full product page (page type 3). A product page supplies only its copy.
+// Sections follow the product wireframe and the Web Pages preview, in this order:
+// hero, problem, features, clean core, readers, proof, closing call to action.
+
+export type IconKey = "pulse" | "route" | "modules" | "servers" | "plug" | "shield";
+
+export type EvidenceTag = "Delivered" | "Projected" | "Roadmap";
+
+export type ProductCopy = {
+  // Page fields
+  title: string;
+  // Hero
+  productName: string;
+  headline: string;
+  pitch: string;
+  button: string;
+  heroAlt: string;
+  // The problem
+  problem: { heading: string; paragraphs: string[] };
+  // What it does
+  features: { heading: string; items: { title: string; description: string; icon: IconKey }[] };
+  // Clean core
+  cleanCore: { heading: string; paragraphs: string[] };
+  // What each reader cares about
+  readers: { reader: string; benefit: string }[];
+  // Proof. Pass a tag only where the copy file says the tag shows on the page.
+  proof: { heading: string; items: { text: string; tag?: EvidenceTag }[] };
+  // Closing call to action
+  closing: { line: string; button: string };
+};
+
+const icons: Record<IconKey, ReactNode> = {
+  pulse: <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />,
+  route: (
+    <>
+      <circle cx="6" cy="19" r="3" />
+      <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+      <circle cx="18" cy="5" r="3" />
+    </>
+  ),
+  modules: (
+    <>
+      <rect width="7" height="7" x="14" y="3" rx="1" />
+      <path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3" />
+    </>
+  ),
+  servers: (
+    <>
+      <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+      <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+      <line x1="6" x2="6.01" y1="6" y2="6" />
+      <line x1="6" x2="6.01" y1="18" y2="18" />
+    </>
+  ),
+  plug: (
+    <>
+      <path d="M12 22v-5" />
+      <path d="M9 8V2" />
+      <path d="M15 8V2" />
+      <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+};
+
+function Icon({ name }: { name: IconKey }) {
+  return (
+    <span className="pp-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        {icons[name]}
+      </svg>
+    </span>
+  );
+}
+
+export function ProductPage({ copy }: { copy: ProductCopy }) {
+  return (
+    <main id="main" className="pp-page">
+      <section className="pp-band pp-hero pp-dark dk">
+        <div className="pp-wrap pp-split">
+          <div>
+            <p className="pp-crumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/#products">Products</Link>
+              <span aria-hidden="true">/</span>
+              <span>{copy.title}</span>
+            </p>
+            <p className="pp-eyebrow">{copy.productName}</p>
+            <h1 className="pp-h1">{copy.headline}</h1>
+            <p className="pp-lede">{copy.pitch}</p>
+            <a className="pp-btn" href="#contact">{copy.button}</a>
+          </div>
+          <div className="pp-placeholder" role="img" aria-label={copy.heroAlt}>
+            <span aria-hidden="true">{copy.heroAlt}</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="pp-band pp-light">
+        <div className="pp-wrap pp-narrow">
+          <p className="pp-eyebrow">The problem</p>
+          <h2 className="pp-h2">{copy.problem.heading}</h2>
+          {copy.problem.paragraphs.map((p) => (
+            <p className="pp-body" key={p}>{p}</p>
+          ))}
+        </div>
+      </section>
+
+      <section className="pp-band pp-off">
+        <div className="pp-wrap">
+          <p className="pp-eyebrow">What it does</p>
+          <h2 className="pp-h2">{copy.features.heading}</h2>
+          <div className="pp-grid pp-g3">
+            {copy.features.items.map((f) => (
+              <div className="pp-card" key={f.title}>
+                <Icon name={f.icon} />
+                <h3 className="pp-h3">{f.title}</h3>
+                <p>{f.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pp-band pp-light">
+        <div className="pp-wrap pp-narrow">
+          <p className="pp-eyebrow">Clean core</p>
+          <h2 className="pp-h2">{copy.cleanCore.heading}</h2>
+          {copy.cleanCore.paragraphs.map((p) => (
+            <p className="pp-body" key={p}>{p}</p>
+          ))}
+        </div>
+      </section>
+
+      <section className="pp-band pp-off" aria-labelledby="readers-label">
+        <div className="pp-wrap">
+          <p className="pp-eyebrow" id="readers-label">Who it is for</p>
+          <div className="pp-grid pp-tight pp-g4">
+            {copy.readers.map((r) => (
+              <div className="pp-card" key={r.reader}>
+                <h3 className="pp-h3">{r.reader}</h3>
+                <p>{r.benefit}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pp-band pp-light">
+        <div className="pp-wrap">
+          <p className="pp-eyebrow">Proof</p>
+          <h2 className="pp-h2">{copy.proof.heading}</h2>
+          <div className="pp-grid pp-g2">
+            {copy.proof.items.map((item) => (
+              <div className="pp-item" key={item.text}>
+                <p>{item.text}</p>
+                {item.tag ? <span className={`pp-tag pp-tag-${item.tag.toLowerCase()}`}>{item.tag}</span> : null}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pp-band pp-cta pp-dark dk">
+        <div className="pp-wrap">
+          <h2 className="pp-h2">{copy.closing.line}</h2>
+          <p className="pp-ctabtn">
+            <a className="pp-btn" href="#contact">{copy.closing.button}</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}
