@@ -15,6 +15,8 @@ Content lives in Sanity project `vi3hulky`, dataset `production`. The Studio is 
 
 ## Change flow
 
+Current practice, from 2 December 2026: the owner directed that work is committed straight to `main` for now, without pull requests, so that the launch date holds. The flow below is the standing process and has not been changed. Steps 5 to 7 are skipped while the exception lasts, and every commit still passes the local checks. The owner decides when pull requests resume. See [LESSONS.md](../LESSONS.md).
+
 1. An issue exists for the task, linked to its tracker row.
 2. Branch from `main`, one branch per task, for example `t125-building-blocks`.
 3. Build in small steps. Show the visual to the owner before the next step.
@@ -22,7 +24,7 @@ Content lives in Sanity project `vi3hulky`, dataset `production`. The Studio is 
 5. Commit as `slade-athenium` with no Claude attribution.
 6. Push the branch and open a pull request that names the issue and the tracker task. Add a screenshot or the preview link.
 7. The team reviews and approves. Only the team merges to `main`.
-8. After merge, close the issue and mark the tracker row Done together.
+8. After merge, close the issue and mark the tracker row Done together. Mark an issue that has started with the `in-progress` label and a status comment.
 
 ## Local checks
 

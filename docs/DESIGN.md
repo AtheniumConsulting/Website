@@ -10,6 +10,14 @@ The team chose Option 9 on 2 December 2026. Francois still records the choice in
 
 Copy in the Option 9 files is sample copy. The final copy comes from Sanity.
 
+## Implementation status
+
+Home is ported to Next.js and on `main`. The AOP page is in progress. Three differences from the source files are deliberate:
+
+1. The design review banner is removed, so the header sits at the top and the hero top padding is 24 pixels smaller.
+2. The Before and After script swaps only the `before` and `after` classes. The source replaced the whole class list, which removed the reveal class and hid the panel.
+3. The logo is `web/public/brand/white-horizontal-cropped.svg`, the project logo with the Option 9 crop. Only the viewBox differs.
+
 ## Design intent
 
 A dark, photographic, confident opening, then light bands that carry the argument. The page explains one idea: a clean core is the route to Business AI. Real photography sits under a dark wash, headlines are short, and scale does the work. Gold is the only accent.

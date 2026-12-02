@@ -16,12 +16,21 @@ Over one long session the work produced a scaffold, CI, tests, Sanity schemas, a
 6. Keep volume proportionate. Seven pull requests of notes and frameworks before one pleasing page was too much. Prefer one small thing the owner can react to.
 7. Admired sites in this space rely on real photography under a dark wash, a short headline and strong scale.
 
+8. Port the approved comp faithfully, then test it in a browser. The Option 9 port on 2 December reproduced the design closely and exposed a defect in the source comp, where a script removed the class that kept the Before and After panel visible. A comp is not proven until it runs.
+9. Keep the source of truth in one place. The design lives in the Lighthouse, the rules live in `docs/`, and the task status lives in the tracker and the GitHub issues. State each fact once and link to it.
+
 ## Exception recorded on 24 November 2026
 
-The 11 December launch date left no room to wait for an approved design before setting up the project. The owner approved a bare Next.js skeleton for T118: Lato, brand colours and a holding page. Lesson 2 still applies to everything else. Tests, CI and schemas wait for an approved design.
+The 11 December launch date left no room to wait for an approved design before setting up the project. The owner approved a bare Next.js skeleton for T118: Lato, brand colours and a holding page. Lesson 2 still applied to everything else.
+
+## Update recorded on 2 December 2026
+
+The owner chose design Option 9 on 2 December 2026, and Francois still records the choice under T064. Lesson 2 now permits what the approved design needs: the page build, the building blocks and the Sanity content types. Tests and CI still wait until the owner asks for them.
+
+The owner also directed that work is committed straight to `main` for now, without pull requests, so that the launch date holds. The rule in CLAUDE.md that says to use one pull request per task and never push to `main` has not been changed. Each direct commit is therefore an owner-approved exception. The owner decides when pull requests resume.
 
 ## Still true
 
 - Commits use `slade-athenium`, with no Claude attribution.
 - The brand values are in [BRAND.md](./BRAND.md).
-- Open work sits in the Website Launch Tracker (ATH_WebsiteLaunch_Tracker_v1_0.xlsx in the Lighthouse, 02.Content Library / 02. Website Content). The older GitHub issues were closed on 24 November 2026. On 2 December 2026 new issues 34 to 64 were opened for development and deployment work only. Each title starts with its tracker task ID, and the tracker remains the record for content and decisions.
+- Open work sits in the Website Launch Tracker (ATH_WebsiteLaunch_Tracker_v1_0.xlsx in the Lighthouse, 02.Content Library / 02. Website Content). The older GitHub issues were closed on 24 November 2026. On 2 December 2026 new issues 34 to 64 were opened for development and deployment work only, and an `in-progress` label marks work that has started. Each title starts with its tracker task ID, and the tracker remains the record for content and decisions.

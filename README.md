@@ -6,11 +6,15 @@ The Athenium Consulting website. Athenium exists for the liberation of Africa's 
 
 Reset to basics on 9 November 2026. The previous scaffold and landing page were removed because they were over engineered and the page looked flat. Everything remains in git history, ending at the merge of pull request 23.
 
-On 24 November 2026 a bare Next.js project was added for launch task T118. It carries Lato, the brand colours and a holding page only. There are no tests, CI or content schemas.
+On 24 November 2026 a bare Next.js project was added for launch task T118, and an empty Sanity Studio for T120.
+
+On 2 December 2026 the owner chose design Option 9. The Home page is ported to Next.js and is on `main`. The AOP product page is in progress. The Studio has no content types yet. There are no tests or CI, and they wait until the owner asks for them.
+
+The site must go live by 11 December 2026. Work is tracked in GitHub issues 34 to 64, each titled with its Website Launch Tracker task ID.
 
 ## Run it
 
-The Next.js app lives in `web/`. The Sanity Studio will live beside it in `studio/`.
+The Next.js app lives in `web/`. The Sanity Studio lives beside it in `studio/`.
 
 ```
 cd web
@@ -25,7 +29,8 @@ Then open http://localhost:3000.
 - [CLAUDE.md](./CLAUDE.md) holds the working rules.
 - [BRAND.md](./BRAND.md) holds the few brand values the site must carry: accent colour and font.
 - [LESSONS.md](./LESSONS.md) records what went wrong and what to do differently.
+- [docs/](./docs) holds the guardrails, conventions, constraints, design, CI/CD process and architecture.
 
 ## Next
 
-Francois chooses a design direction under T064. Page layouts and components are built only after that choice. The team keeps authority over the four control points in CLAUDE.md.
+Port the AOP page, define the Sanity content types, build the remaining page layouts, the enquiry form and the redirects, then test and launch. Francois records the design choice under T064 and gives the go decision under T021. The team keeps authority over the four control points in CLAUDE.md.

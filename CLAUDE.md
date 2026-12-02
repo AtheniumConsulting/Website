@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude Code in this repository. The repository holds notes and a bare Next.js project. Read [LESSONS.md](./LESSONS.md) before proposing any build.
+Guidance for Claude Code in this repository. The repository holds the Next.js website in `web/`, the Sanity Studio in `studio/`, and the foundation documents in `docs/`. Read [LESSONS.md](./LESSONS.md) before proposing any build.
 
 ## Foundation documents
 
@@ -19,7 +19,7 @@ The open launch work sits in GitHub issues, each titled with its Website Launch 
 ## Working
 
 - Show the owner a visual first. Keep each step small enough to react to.
-- Build nothing that the owner has not asked for. No scaffold, CI or tests ahead of an approved design.
+- Build nothing that the owner has not asked for. Design Option 9 is approved for the build. No CI or tests until the owner asks for them.
 
 ## Voice
 
