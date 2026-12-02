@@ -22,7 +22,8 @@ export type ArticleCard = {
 export type ArticleSection = { subheading: string; body: unknown[] };
 
 export type Article = ArticleCard & {
-  headerImage?: { asset?: { _ref: string }; alt?: string };
+  headerImage?: { url: string; width: number; height: number; alt?: string };
+  servicePillar?: string;
   sections: ArticleSection[];
   keyPoint?: string;
   related?: string[];
@@ -48,7 +49,8 @@ export function getArticle(slug: string): Promise<Article | null> {
   return client.fetch(
     `*[${LIVE} && slug.current == $slug][0] {
       title, "slug": slug.current, standfirst, author, publishDate, readingTime,
-      headerImage, sections, keyPoint, related, ctaLine, ctaButton, searchTitle, searchDescription
+      "headerImage": headerImage{ "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height, alt },
+      servicePillar, sections, keyPoint, related, ctaLine, ctaButton, searchTitle, searchDescription
     }`,
     { slug },
   );
