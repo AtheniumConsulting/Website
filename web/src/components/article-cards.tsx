@@ -8,7 +8,7 @@ import "./article-cards.css";
   A neutral block stands in for the article image until the Insights blog feeds real images.
 */
 
-export type ArticleCard = {
+export type ArticleCardProps = {
   title: string;
   href: string;
   meta?: string;
@@ -25,7 +25,7 @@ function ArrowIcon() {
   );
 }
 
-export function ArticleCards({ cards }: { cards: ArticleCard[] }) {
+export function ArticleCards({ cards }: { cards: ArticleCardProps[] }) {
   return (
     <ul className="ac-grid">
       {cards.map((card) => (

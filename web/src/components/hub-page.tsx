@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArticleCards, type ArticleCard } from "./article-cards";
+import { ArticleCards, type ArticleCardProps } from "./article-cards";
 import "./hub-page.css";
 
 /*
@@ -7,6 +7,7 @@ import "./hub-page.css";
   Built under issue #78 for the Products overview. The Insights hub (#83) reuses it by passing its own HubCopy.
   A card with an href is a link. A card without one renders greyed out, with its status pill.
   A group can carry articles instead of cards. Articles render with the shared ArticleCards component.
+  A page with no groups renders no card band, so the hero runs straight into the closing call to action.
   The hero can carry one link, used by the Insights hub for its LinkedIn link.
 */
 
@@ -23,7 +24,9 @@ export type HubCardGroup = {
   eyebrow?: string;
   heading?: string;
   cards?: HubCard[];
-  articles?: ArticleCard[];
+  articles?: ArticleCardProps[];
+  // A heading that is read aloud and not shown, for a group with no visible heading.
+  hiddenHeading?: string;
 };
 
 export type HubHeroLink = {
@@ -101,12 +104,14 @@ export function HubPage({ copy }: { copy: HubCopy }) {
         </div>
       </section>
 
+      {copy.groups.length > 0 ? (
       <section className="hub-band">
         <div className="hub-wrap">
           {copy.groups.map((group, i) => (
             <div className="hub-group" key={group.heading ?? i}>
               {group.eyebrow ? <p className="hub-eyebrow hub-eyebrow--light">{group.eyebrow}</p> : null}
               {group.heading ? <h2>{group.heading}</h2> : null}
+              {group.hiddenHeading ? <h2 className="hub-sr">{group.hiddenHeading}</h2> : null}
               {group.articles ? (
                 <ArticleCards cards={group.articles} />
               ) : (
@@ -120,6 +125,7 @@ export function HubPage({ copy }: { copy: HubCopy }) {
           ))}
         </div>
       </section>
+      ) : null}
 
       <section className="hub-dark hub-cta">
         <div className="hub-wrap">

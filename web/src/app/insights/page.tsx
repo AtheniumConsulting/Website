@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import { HubPage, type HubCopy } from "@/components/hub-page";
+import { cacheLife } from "next/cache";
+import { HubPage, type HubCardGroup, type HubCopy } from "@/components/hub-page";
+import type { ArticleCardProps } from "@/components/article-cards";
+import { getArticles } from "@/lib/sanity";
 
 /*
   Insights hub, issue #83, tracker task T113.
   Copy is loaded as written from Web Pages / ATH_WebPage_Insights_v0_1.md (Ready for review, v0.1, 30 November 2026).
   The filter is left out at launch, as the copy says.
 
-  Interim items until the Insights blog in Sanity feeds the page (issues #35 to #37):
-  1. The two cards are static. They carry the two launch article titles from the copy file.
-  2. Each card goes to "#" because no article pages exist yet.
-  3. The LinkedIn address is unconfirmed (copy note 2), so the link goes to "#".
-
-  Text below that the Web Pages preview shows but the copy file does not contain is kept in previewOnly,
-  so the owner can confirm it: the breadcrumb, the meta lines, the excerpts and the read label.
+  The article cards come from Sanity through getArticles, cached for a few minutes.
+  With no approved articles the card band is not rendered, so the page runs from the hero to the closing call to action.
+  The LinkedIn address is confirmed by the owner.
 */
 
 export const metadata: Metadata = {
@@ -20,25 +19,27 @@ export const metadata: Metadata = {
   description: "Articles on SAP BTP, clean core and governed AI from the Athenium team.",
 };
 
-const previewOnly = {
-  crumbs: [{ label: "Home", href: "/" }],
-  readLabel: "Read article",
-  cards: [
-    {
-      meta: "3 min read",
-      excerpt:
-        "SAP ships new capability faster than heavily customised systems can absorb it. Keeping the core clean, with custom work moved to SAP BTP, lets you upgrade more often, with less cost and effort.",
-    },
-    {
-      meta: "20 August 2026 · 5 min read",
-      excerpt:
-        "Joule or Claude was never the decision. What remains is engineering: under whose authority AI acts, within what scope, and with what evidence.",
-    },
-  ],
-};
+const crumbs = [{ label: "Home", href: "/" }];
+
+function formatDate(value: string) {
+  return new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+async function getArticleCards(): Promise<ArticleCardProps[]> {
+  "use cache";
+  cacheLife("minutes");
+  const articles = await getArticles();
+  return articles.map((a) => ({
+    title: a.title,
+    href: `/insights/${a.slug}`,
+    meta: `${formatDate(a.publishDate)} · ${a.readingTime} min read`,
+    excerpt: a.standfirst,
+    readLabel: "Read article",
+  }));
+}
 
 const copy: HubCopy = {
-  crumbs: previewOnly.crumbs,
+  crumbs,
   current: "Insights",
   eyebrow: "Insights",
   headline: "Insights from the people who build and run SAP.",
@@ -46,29 +47,10 @@ const copy: HubCopy = {
     "Our thinking on SAP BTP, clean core and governed AI, written by the people who do the work. Many of our articles first appear on LinkedIn. Follow Athenium there to read new pieces as they are published.",
   heroLink: {
     label: "Follow Athenium on LinkedIn",
-    href: "#",
+    href: "https://www.linkedin.com/company/athenium-consulting/",
     newTabNote: "(opens in a new tab)",
   },
-  groups: [
-    {
-      articles: [
-        {
-          title: "Keeping the core clean: how SAP BTP protects your SAP ERP",
-          href: "#",
-          meta: previewOnly.cards[0].meta,
-          excerpt: previewOnly.cards[0].excerpt,
-          readLabel: previewOnly.readLabel,
-        },
-        {
-          title: "Joule and Claude are not competitors. The orchestration layer is the product.",
-          href: "#",
-          meta: previewOnly.cards[1].meta,
-          excerpt: previewOnly.cards[1].excerpt,
-          readLabel: previewOnly.readLabel,
-        },
-      ],
-    },
-  ],
+  groups: [],
   cta: {
     line: "Have a question about your SAP landscape?",
     button: "Talk to us",
@@ -76,6 +58,8 @@ const copy: HubCopy = {
   },
 };
 
-export default function InsightsPage() {
-  return <HubPage copy={copy} />;
+export default async function InsightsPage() {
+  const articles = await getArticleCards();
+  const groups: HubCardGroup[] = articles.length > 0 ? [{ hiddenHeading: "Articles", articles }] : [];
+  return <HubPage copy={{ ...copy, groups }} />;
 }
