@@ -106,6 +106,7 @@ const copy: ProductCopy = {
     line: "See what WSRaaS would show on your forecourts.",
     button: "Book a WSRaaS assessment",
   },
+  motion: { hero: "flow", proofUnderline: true },
 };
 
 export default function WsraasPage() {

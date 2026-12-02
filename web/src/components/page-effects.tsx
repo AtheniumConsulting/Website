@@ -398,9 +398,13 @@ function setupLottie(): Cleanup {
           const anim = items.get(entry.target);
           if (!anim) return;
           if (entry.isIntersecting) {
-            anim.play();
-            // An animation marked data-lot-loop="false" plays once, the first time it is seen.
-            if (entry.target.getAttribute("data-lot-loop") === "false") observer?.unobserve(entry.target);
+            // An animation marked data-lot-loop="false" plays once, the first time it is seen, and holds its still frame.
+            if (entry.target.getAttribute("data-lot-loop") === "false") {
+              const still = STILL_FRAME[entry.target.getAttribute("data-lot") ?? ""];
+              if (still) anim.playSegments([0, still], true);
+              else anim.play();
+              observer?.unobserve(entry.target);
+            } else anim.play();
           } else anim.pause();
         });
       });

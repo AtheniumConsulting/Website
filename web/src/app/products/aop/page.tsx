@@ -47,6 +47,7 @@ const copy: ProductCopy = {
         title: "A person signs off",
         description: "Every output passes a human review and sign-off before anyone uses it.",
         icon: "usercheck",
+        seal: true,
       },
       {
         title: "Full audit trail",
@@ -102,6 +103,7 @@ const copy: ProductCopy = {
     line: "See how AOP would assess your SAP core.",
     button: "Request an AOP briefing",
   },
+  motion: { cleanCoreScan: true },
 };
 
 export default function AopPage() {
