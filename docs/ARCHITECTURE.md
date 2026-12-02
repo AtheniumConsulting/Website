@@ -45,3 +45,7 @@ One article type in `studio/schemaTypes/` for the Insights blog, with the articl
 - Only the two website DNS records change at launch.
 - The old site stays at xneelo until hypercare ends.
 - Pages are built from their wireframe and the finished page in Web Pages, and Option 9 is a later review reference. See [DESIGN.md](./DESIGN.md) and [PAGE-BUILD.md](./PAGE-BUILD.md).
+
+## Search settings
+
+The sitemap is `web/src/app/sitemap.ts` and the robots file is `web/src/app/robots.ts`. Both read the site address from `web/src/lib/site.ts`, which accepts `NEXT_PUBLIC_SITE_URL` and defaults to `https://athenium.co.za`. The default metadata sits in `web/src/app/layout.tsx` and the default share image in `web/src/app/opengraph-image.tsx`. Each page sets its own title and description from the Page fields table in its copy file, and the page value replaces the default.

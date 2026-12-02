@@ -4,6 +4,7 @@ import "./globals.css";
 import "./site.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SITE_URL } from "@/lib/site";
 
 const lato = localFont({
   src: [
@@ -16,9 +17,17 @@ const lato = localFont({
   variable: "--font-lato",
 });
 
+// Each page sets its own title and description. Pages write the full title, so no template suffix is added here.
 export const metadata: Metadata = {
-  title: "Athenium Consulting",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Athenium Consulting", template: "%s" },
   description: "Connected technologies meet industry expertise.",
+  openGraph: {
+    type: "website",
+    siteName: "Athenium Consulting",
+    locale: "en_ZA",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
