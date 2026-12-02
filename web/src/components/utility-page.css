@@ -1,0 +1,51 @@
+/*
+  Utility page extras (About, Credentials, Careers and the legal pages).
+  The layout itself comes from hub-page.css. This file adds only what the hub page does not have:
+  the narrow text column, the evidence tag and the tap target of the in-page link. Every class carries the ut- prefix.
+*/
+
+/* A section of text only. One narrow column, centred, with the paragraphs stacked, as the Home preview sets it. */
+.ut-narrow {
+  max-width: 808px;
+}
+.ut-text p {
+  margin-bottom: 16px;
+}
+.ut-page .hub-group h2 + .ut-text {
+  margin-top: 24px;
+}
+.ut-page .hub-group > * + .hub-grid {
+  margin-top: 24px;
+}
+
+/* Evidence tags show only when a page passes one. 12px, not the wireframe's 11px, because no text may fall below 12px. */
+.ut-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  color: var(--dark);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.ut-tag-projected {
+  background: color-mix(in srgb, var(--grey) 12%, transparent);
+}
+.ut-tag-roadmap {
+  background: color-mix(in srgb, var(--orange) 12%, transparent);
+}
+
+/* The link keeps a 44px tap target. */
+.ut-linkrow {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+.ut-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
