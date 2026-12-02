@@ -202,6 +202,15 @@ a.hub-card:hover {
 .hub-link:hover {
   text-decoration: underline;
 }
+/* The arrow moves a little when the card or the link is hovered. */
+.hub-link > span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+a.hub-card:hover .hub-link > span,
+.hub-link:hover > span {
+  transform: translateX(4px);
+}
 
 /* Greyed out card, no link */
 .hub-card--later {
@@ -262,13 +271,28 @@ a.hub-card:hover {
 .hub-more summary::-webkit-details-marker {
   display: none;
 }
+/* A plus drawn with two bars. The vertical bar closes when the toggle opens. */
 .hub-more summary::after {
-  content: "+";
-  text-decoration: none;
-  font-weight: 400;
+  content: "";
+  width: 12px;
+  height: 12px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transition: background-size 0.15s;
 }
 .hub-more[open] summary::after {
-  content: "\2212";
+  background-size: 100% 2px, 2px 0;
+}
+/* The revealed paragraph fades in where the browser supports it. Elsewhere it opens at once. */
+.hub-more::details-content {
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    content-visibility 0.2s allow-discrete;
+}
+.hub-more[open]::details-content {
+  opacity: 1;
 }
 .hub-more summary:focus-visible {
   outline: 2px solid var(--dark);
@@ -279,6 +303,16 @@ a.hub-card:hover {
 .hub-cta {
   padding: 72px 0;
   text-align: center;
+  overflow: hidden;
+}
+/* The ripple sits behind the closing button, as on Home. */
+.hub-ctawrap {
+  position: relative;
+  display: inline-block;
+}
+.hub-ctawrap .hub-btn {
+  position: relative;
+  z-index: 1;
 }
 .hub-cta h2 {
   font-size: 32px;
@@ -323,4 +357,21 @@ a.hub-card:hover {
   .hub-page * {
     transition: none !important;
   }
+}
+
+/* A quiet network behind the hero, as on Home. The canvas is drawn by page-effects.tsx. */
+.hub-hero--net {
+  position: relative;
+  overflow: hidden;
+}
+.hub-hero--net canvas.net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.hub-hero--net .hub-wrap {
+  position: relative;
 }

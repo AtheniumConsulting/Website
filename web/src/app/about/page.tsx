@@ -102,6 +102,7 @@ const copy: UtilityCopy = {
     line: "Tell us where your value chain feels heavy, and we will show you where technology can help.",
     button: "Talk to us",
   },
+  closingRipple: true,
 };
 
 export default function AboutPage() {
