@@ -20,6 +20,7 @@ export default function Home() {
           <canvas className="net" aria-hidden="true"></canvas>
           <div className="glow" aria-hidden="true"></div>
           <div className="fade" aria-hidden="true"></div>
+          <div className="lot lot-home" data-lot="home-hero" aria-hidden="true"></div>
           <div className="wrap">
             <div className="txt">
               <p className="eyebrow d">SAP BTP, S/4HANA and managed SAP</p>
