@@ -1,8 +1,7 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { HomeEffects } from "@/components/home-effects";
+import { PageEffects } from "@/components/page-effects";
+import { cv } from "@/lib/css-vars";
 
 export const metadata: Metadata = {
   title: "Athenium | A clean core is the route to Business AI",
@@ -10,46 +9,10 @@ export const metadata: Metadata = {
     "Athenium moves, extends and runs SAP for oil and gas, mining and FMCG, on a clean core that stays clean.",
 };
 
-// CSS custom properties set per element, as in the Option 9 design.
-const cv = (o: Record<string, string | number>) => o as CSSProperties;
-
 // Sample copy from design Option 9. Final copy comes from Sanity (issues 36 and 37).
 export default function Home() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <header className="site dk">
-        <div className="wrap">
-          <div className="bar">
-            <Link href="/" aria-label="Athenium home">
-              <Image className="logo-img" src="/brand/white-horizontal-cropped.svg" width={160} height={40} alt="Athenium" />
-            </Link>
-            <nav className="nav" aria-label="Main">
-              <a href="#solutions">Solutions</a>
-              <a href="#products">Products</a>
-              <a href="#about">About</a>
-              <a href="#insights">Insights</a>
-            </nav>
-            <div className="bar-r">
-              <a className="btn btn-line" href="#contact">Talk to us</a>
-              <button className="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
-            </div>
-          </div>
-          <div className="mnav" id="mnav">
-            <nav aria-label="Mobile">
-              <a href="#solutions">Solutions</a>
-              <a href="#products">Products</a>
-              <a href="#about">About</a>
-              <a href="#insights">Insights</a>
-              <a href="#contact">Talk to us</a>
-            </nav>
-          </div>
-        </div>
-      </header>
       <main id="main">
         <section className="hero dk">
           <canvas className="net" aria-hidden="true"></canvas>
@@ -250,13 +213,13 @@ export default function Home() {
                   <li className="ip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg>Athenium knowledge base</li>
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Human review and sign-off</li>
                 </ul>
-                <a className="tlink" href="#">
+                <Link className="tlink" href="/products/aop">
                   <span className="u">View AOP</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12h14" />
                     <path d="m12 5 7 7-7 7" />
                   </svg>
-                </a>
+                </Link>
               </article>
               <div className="pcol">
                 <article className="card dash" data-reveal style={cv({ "--i": 1 })}>
@@ -459,67 +422,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="foot dk">
-        <div className="wrap">
-          <div className="cols">
-            <div>
-              <Image className="logo-img" src="/brand/white-horizontal-cropped.svg" width={160} height={40} alt="Athenium" />
-              <p className="strap">Connected technologies meet industry expertise.</p>
-            </div>
-            <div>
-              <h3 className="fh">Solutions</h3>
-              <ul>
-                <li>
-                  <a href="#">Move to S/4HANA</a>
-                </li>
-                <li>
-                  <a href="#">Extend and Innovate</a>
-                </li>
-                <li>
-                  <a href="#">Run and Support</a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="fh">Company</h3>
-              <ul>
-                <li>
-                  <a href="#">About</a>
-                </li>
-                <li>
-                  <a href="#">Credentials</a>
-                </li>
-                <li>
-                  <a href="#">Insights</a>
-                </li>
-                <li>
-                  <a href="#">Careers</a>
-                </li>
-              </ul>
-            </div>
-            <div id="contact">
-              <h3 className="fh">Contact</h3>
-              <ul>
-                <li>
-                  <a href="#">Talk to us</a>
-                </li>
-                <li>
-                  <span>Office address, telephone and email</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div className="legal">
-            <span>Copyright line</span>
-            <nav aria-label="Legal">
-              <a href="#">Privacy notice</a>
-              <a href="#">PAIA and POPIA manual</a>
-              <a href="#">Website terms</a>
-            </nav>
-          </div>
-        </div>
-      </footer>
-      <HomeEffects />
+      <PageEffects />
     </>
   );
 }

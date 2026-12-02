@@ -6,7 +6,7 @@ A short map of how the website fits together. It records what exists today and w
 
 | Part | Where | Status |
 |---|---|---|
-| Website | `web/`, Next.js with Tailwind and local Lato fonts | Home page ported from Option 9 and on `main`. AOP page in progress. Content is sample copy |
+| Website | `web/`, Next.js with Tailwind and local Lato fonts | Home and AOP pages ported from Option 9 and on `main`. Content is sample copy |
 | Content editor | `studio/`, Sanity Studio, project `vi3hulky`, dataset `production`, host `athenium-website` | Empty schema list |
 | Hosting | Vercel, with a test site (T119) | Test site exists. Production domain not yet added |
 | DNS | xneelo, records for athenium.co.za and www | Unchanged until launch day |
@@ -21,8 +21,10 @@ Editors write and approve pages in Sanity Studio. The Next.js app reads publishe
 ## Structure of `web/`
 
 What exists today:
-- `web/src/app/page.tsx` is the Home page. Its styles are in `web/src/app/site.css`, which holds the Option 9 design styles and maps Lato onto the `next/font` variable.
-- One client component in `web/src/components/` runs the page behaviour: menu, scroll header, reveal, pointer depth, network canvas, Before and After toggle and the animation layers.
+- `web/src/app/page.tsx` is the Home page and `web/src/app/products/aop/page.tsx` is the AOP page. Their styles are in `web/src/app/site.css`, which holds the Option 9 design styles and maps Lato onto the `next/font` variable.
+- The header and footer are `web/src/components/site-header.tsx` and `site-footer.tsx`, rendered by `web/src/app/layout.tsx` on every page.
+- One client component, `web/src/components/page-effects.tsx`, runs the page behaviour: menu, scroll header, reveal, pointer depth, network canvas, Before and After toggle and the animation layers. Each page mounts it.
+- `web/src/lib/css-vars.ts` holds the `cv` helper that sets CSS custom properties per element.
 - Animation data is in `web/public/lottie/`, played with `lottie-web` (light SVG build). The hero photograph is in `web/public/images/`.
 
 What the launch issues still build toward. Nothing below exists until its issue is done.

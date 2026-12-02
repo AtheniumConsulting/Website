@@ -12,7 +12,7 @@ Copy in the Option 9 files is sample copy. The final copy comes from Sanity.
 
 ## Implementation status
 
-Home is ported to Next.js and on `main`. The AOP page is in progress. Three differences from the source files are deliberate:
+Home and AOP are ported to Next.js and on `main`. The AOP hero overrides are scoped to `.hero.aop`, so the Home hero is unchanged. Three differences from the source files are deliberate:
 
 1. The design review banner is removed, so the header sits at the top and the hero top padding is 24 pixels smaller.
 2. The Before and After script swaps only the `before` and `after` classes. The source replaced the whole class list, which removed the reveal class and hid the panel.

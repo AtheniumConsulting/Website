@@ -8,7 +8,7 @@ Reset to basics on 9 November 2026. The previous scaffold and landing page were 
 
 On 24 November 2026 a bare Next.js project was added for launch task T118, and an empty Sanity Studio for T120.
 
-On 2 December 2026 the owner chose design Option 9. The Home page is ported to Next.js and is on `main`. The AOP product page is in progress. The Studio has no content types yet. There are no tests or CI, and they wait until the owner asks for them.
+On 2 December 2026 the owner chose design Option 9. The Home page and the AOP product page are ported to Next.js and are on `main`. The Studio has no content types yet. There are no tests or CI, and they wait until the owner asks for them.
 
 The site must go live by 11 December 2026. Work is tracked in GitHub issues 34 to 64, each titled with its Website Launch Tracker task ID.
 
@@ -33,4 +33,4 @@ Then open http://localhost:3000.
 
 ## Next
 
-Port the AOP page, define the Sanity content types, build the remaining page layouts, the enquiry form and the redirects, then test and launch. Francois records the design choice under T064 and gives the go decision under T021. The team keeps authority over the four control points in CLAUDE.md.
+Define the Sanity content types, build the remaining page layouts, the enquiry form and the redirects, then test and launch. Francois records the design choice under T064 and gives the go decision under T021. The team keeps authority over the four control points in CLAUDE.md.

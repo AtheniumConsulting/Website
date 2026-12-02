@@ -279,3 +279,86 @@ html[data-rv] .stack8.in .lv8{opacity:1;transform:none}
 html{scrollbar-color:var(--grey) var(--black);accent-color:var(--gold)}
 @media (max-width:639px){.stage{height:500px}.plane{height:112px;padding:14px 18px}.plane b{font-size:12px}.plane span.s{font-size:14px}}
 h1,h2,h3{text-wrap:balance}.lede,.sechead p{text-wrap:pretty}
+
+/* AOP product page, from ATH_WebsiteDesign_T063_Option9_AOP_v0_2.html.
+   Hero stage overrides are scoped to .hero.aop so the Home hero is unchanged. */
+.hero.aop{padding-top:144px}
+.hero.aop h1{max-width:13em}
+.hero.aop .stage{height:520px}
+.plane.p1{--t:14px;--z:140px;--d:6s;--dl:-3s;transform:translateZ(calc(140px + var(--py)*14px))}
+.plane.p2{--t:130px;--z:70px;--d:6.5s;--dl:-1s;transform:translateZ(calc(70px + var(--py)*10px))}
+.plane.p3{--t:245px;--z:0px;--d:7s;--dl:-4s}
+.plane.p4{--t:360px;--z:-70px;--d:8s;--dl:-2s}
+.plane.p1,.plane.p2,.plane.p3,.plane.p4{top:var(--t);background:rgba(255,255,255,.06)}
+.plane.p3{background:rgba(251,169,26,.09);border-color:rgba(251,169,26,.5);box-shadow:0 0 48px rgba(251,169,26,.12)}
+.plane.p3 b{color:var(--gold)}
+.plane.p4{border-style:dashed;background:rgba(45,54,63,.38)}
+.crumb{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:24px}
+.crumb a:hover{color:#fff}
+.prob{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.prob h2{font-size:clamp(32px,4.5vw,48px)}
+.prob p.lead{font-family:var(--font-lato),sans-serif;font-size:20px;color:var(--grey);margin-bottom:40px;font-weight:300}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.lvl{position:relative;border:1px solid var(--hair);border-radius:16px;background:var(--white);padding:24px 16px 32px;overflow:hidden;min-height:180px;transition:transform .4s var(--ease)}
+.lvl:hover{transform:translateY(-4px)}
+.lvl .l{font-family:var(--font-lato),sans-serif;font-size:56px;line-height:1;margin-bottom:16px;font-weight:900}
+.lvl p{font-size:15px;color:var(--grey)}
+.lvl .bar8{position:absolute;left:0;bottom:0;height:6px;width:var(--w);background:linear-gradient(90deg,var(--gold),var(--orange));transform-origin:left;transition:transform 1s var(--ease) .3s}
+html[data-rv] .lvl:not(.in) .bar8{transform:scaleX(0)}
+.lvl.a{background:var(--dark);border-color:var(--dark)}
+.lvl.a p{color:rgba(255,255,255,.8)}
+.lvl.a .l{color:#fff}
+.lvl.d{border-style:dashed}
+.scap{font-size:14px;color:var(--grey);margin-top:16px}
+.mods{display:grid;grid-template-columns:7fr 5fr;gap:var(--gut)}
+.mods .pcol{grid-template-rows:none}
+.mods .card.feat p{margin-bottom:24px}
+.subs.big li{align-items:flex-start;padding:16px}
+.subs.big li b{display:block;font-family:var(--font-lato),sans-serif;font-weight:600;font-size:18px}
+.subs.big li span{display:block;font-family:var(--font-lato),sans-serif;font-size:15px;color:rgba(255,255,255,.78);font-weight:300}
+.subs.big li svg{margin-top:2px}
+.three{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gut);margin-top:var(--gut)}
+.three .card{min-height:0;padding:32px}
+.three .card h3{font-size:24px;margin-bottom:12px}
+.three .card .ico{width:32px;height:32px;color:var(--gold);margin-bottom:24px}
+.three .card .ico svg{width:32px;height:32px}
+.three .card p{font-size:16px;margin-bottom:0}
+.three .card.rm{border-style:dashed}
+.cc{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);align-items:stretch}
+.cc .l{background:var(--white);border:1px solid var(--hair);border-radius:16px;padding:48px}
+.cc .l h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:24px}
+.cc .l p{font-family:var(--font-lato),sans-serif;font-size:18px;color:var(--grey);font-weight:300}
+.cc .r{background:var(--dark);border-radius:16px;padding:48px 32px;color:#fff;display:flex;align-items:center;justify-content:center;gap:16px;position:relative;overflow:hidden;isolation:isolate}
+.cc .r::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 70% 50%,rgba(251,169,26,.12),transparent 70%)}
+.bx{border-radius:8px;padding:24px 20px;min-width:0;flex:1}
+.bx b{display:block;font-family:var(--font-lato),sans-serif;font-weight:600;font-size:22px;line-height:1.2;margin-bottom:8px}
+.bx span{display:block;font-family:var(--font-lato),sans-serif;font-size:15px;color:rgba(255,255,255,.8);font-weight:300}
+.bx.core{border:1px dashed rgba(255,255,255,.5)}
+.bx.aopb{border:2px solid var(--gold);background:rgba(251,169,26,.06);box-shadow:0 0 32px rgba(251,169,26,.12);animation:bob2 6s ease-in-out infinite}
+@keyframes bob2{50%{transform:translateY(-6px)}}
+.adv{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-family:var(--font-lato),sans-serif;font-size:12px;letter-spacing:.18em;color:rgba(255,255,255,.8);font-weight:600}
+.adv svg{width:32px;height:32px;color:var(--gold);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(-6px)}}
+.readers8{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gut)}
+.readers8 .card{min-height:0;padding:32px 24px}
+.readers8 h3{font-size:20px;margin-bottom:12px}
+.readers8 p{font-size:16px;margin-bottom:0}
+.proof3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gut);text-align:center;max-width:960px;margin:0 auto}
+.proof3 .fig{display:block;font-family:var(--font-lato),sans-serif;font-weight:900;font-size:48px;line-height:1;margin-bottom:12px}
+.proof3 .tx{font-size:16px;color:var(--grey);max-width:18em;margin:0 auto 16px}
+.proof3 .src{font-size:12px;color:var(--grey);margin-top:4px}
+@media (max-width:1023px){.prob,.mods,.cc{grid-template-columns:1fr;gap:40px}
+.mods{gap:var(--gut)}
+.cc{gap:var(--gut)}
+.three,.proof3{grid-template-columns:1fr}
+.readers8{grid-template-columns:repeat(2,1fr)}
+.scale{grid-template-columns:repeat(2,1fr)}
+.hero.aop .stage{height:420px}}
+@media (max-width:639px){.readers8{grid-template-columns:1fr}
+.cc .r{flex-direction:column;padding:32px 24px}
+.adv svg{transform:rotate(90deg)!important;animation:none}
+.cc .l{padding:32px 24px}
+.hero.aop .stage{height:360px}}
+@media (prefers-reduced-motion:reduce){.bx.aopb,.adv svg{animation:none!important}
+html[data-rv] .lvl .bar8{transform:none}}
+@media (max-width:639px){.hero.aop .stage{height:600px;margin-top:32px}}

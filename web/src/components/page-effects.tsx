@@ -360,7 +360,7 @@ function setupStack(): Cleanup {
 }
 
 // Frame shown when the reader asks for reduced motion.
-const STILL_FRAME: Record<string, number> = { beam: 60, orbit: 150, seal: 120, track: 345, ripple: 60 };
+const STILL_FRAME: Record<string, number> = { beam: 60, orbit: 150, seal: 120, track: 345, scan: 120, ripple: 60 };
 
 function setupLottie(): Cleanup {
   const rm = reduced();
@@ -416,7 +416,7 @@ function setupLottie(): Cleanup {
   };
 }
 
-export function HomeEffects() {
+export function PageEffects() {
   useEffect(() => {
     const cleanups: Cleanup[] = [setupHeader(), setupReveal(), setupHeroPointer()];
     document.querySelectorAll<HTMLCanvasElement>("canvas.net").forEach((cv, i) => {
