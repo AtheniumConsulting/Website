@@ -6,7 +6,21 @@ import "./product-page.css";
 // Sections follow the product wireframe and the Web Pages preview, in this order:
 // hero, problem, features, clean core, readers, proof, closing call to action.
 
-export type IconKey = "pulse" | "route" | "modules" | "servers" | "plug" | "shield";
+export type IconKey =
+  | "pulse"
+  | "route"
+  | "modules"
+  | "servers"
+  | "plug"
+  | "shield"
+  | "clipboard"
+  | "devices"
+  | "pin"
+  | "camera"
+  | "pen"
+  | "package"
+  | "scan"
+  | "sparkles";
 
 export type EvidenceTag = "Delivered" | "Projected" | "Roadmap";
 
@@ -21,14 +35,23 @@ export type ProductCopy = {
   heroAlt: string;
   // The problem
   problem: { heading: string; paragraphs: string[] };
-  // What it does
-  features: { heading: string; items: { title: string; description: string; icon: IconKey }[] };
+  // What it does. A product may add features in development, shown under a divider in the same band,
+  // each with the short label the copy file gives it in place of an evidence tag.
+  features: {
+    heading: string;
+    items: { title: string; description: string; icon: IconKey }[];
+    inDevelopment?: {
+      heading: string;
+      items: { title: string; description: string; label: string; icon: IconKey }[];
+    };
+  };
   // Clean core
   cleanCore: { heading: string; paragraphs: string[] };
   // What each reader cares about
   readers: { reader: string; benefit: string }[];
-  // Proof. Pass a tag only where the copy file says the tag shows on the page.
-  proof: { heading: string; items: { text: string; tag?: EvidenceTag }[] };
+  // Proof. Leave it out where the copy file leaves the section out, and the band does not render.
+  // Pass a tag only where the copy file says the tag shows on the page.
+  proof?: { heading: string; items: { text: string; tag?: EvidenceTag }[] };
   // Closing call to action
   closing: { line: string; button: string };
 };
@@ -68,6 +91,65 @@ const icons: Record<IconKey, ReactNode> = {
     <>
       <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
       <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  clipboard: (
+    <>
+      <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+      <path d="m9 14 2 2 4-4" />
+    </>
+  ),
+  devices: (
+    <>
+      <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" />
+      <path d="M10 19v-3.96 3.15" />
+      <path d="M7 19h5" />
+      <rect width="6" height="10" x="16" y="12" rx="2" />
+    </>
+  ),
+  pin: (
+    <>
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+      <circle cx="12" cy="10" r="3" />
+    </>
+  ),
+  camera: (
+    <>
+      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+      <circle cx="12" cy="13" r="3" />
+    </>
+  ),
+  pen: (
+    <>
+      <path d="M12 20h9" />
+      <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />
+    </>
+  ),
+  package: (
+    <>
+      <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+      <path d="M12 22V12" />
+      <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+      <path d="m7.5 4.27 9 5.15" />
+    </>
+  ),
+  scan: (
+    <>
+      <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      <path d="M7 12h10" />
+    </>
+  ),
+  sparkles: (
+    <>
+      <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+      <path d="M20 3v4" />
+      <path d="M22 5h-4" />
+      <path d="M4 17v2" />
+      <path d="M5 18H3" />
     </>
   ),
 };
@@ -129,6 +211,21 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
               </div>
             ))}
           </div>
+          {copy.features.inDevelopment ? (
+            <div className="pp-dev">
+              <h3 className="pp-h3">{copy.features.inDevelopment.heading}</h3>
+              <div className="pp-grid pp-g3">
+                {copy.features.inDevelopment.items.map((f) => (
+                  <div className="pp-card" key={f.title}>
+                    <Icon name={f.icon} />
+                    <h3 className="pp-h3">{f.title}</h3>
+                    <p>{f.description}</p>
+                    <span className="pp-tag pp-tag-roadmap">{f.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -156,20 +253,22 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
         </div>
       </section>
 
-      <section className="pp-band pp-light">
-        <div className="pp-wrap">
-          <p className="pp-eyebrow">Proof</p>
-          <h2 className="pp-h2">{copy.proof.heading}</h2>
-          <div className="pp-grid pp-g2">
-            {copy.proof.items.map((item) => (
-              <div className="pp-item" key={item.text}>
-                <p>{item.text}</p>
-                {item.tag ? <span className={`pp-tag pp-tag-${item.tag.toLowerCase()}`}>{item.tag}</span> : null}
-              </div>
-            ))}
+      {copy.proof ? (
+        <section className="pp-band pp-light">
+          <div className="pp-wrap">
+            <p className="pp-eyebrow">Proof</p>
+            <h2 className="pp-h2">{copy.proof.heading}</h2>
+            <div className="pp-grid pp-g2">
+              {copy.proof.items.map((item) => (
+                <div className="pp-item" key={item.text}>
+                  <p>{item.text}</p>
+                  {item.tag ? <span className={`pp-tag pp-tag-${item.tag.toLowerCase()}`}>{item.tag}</span> : null}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       <section className="pp-band pp-cta pp-dark dk">
         <div className="pp-wrap">
