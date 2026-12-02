@@ -5,6 +5,8 @@ import { HubPage, type HubCopy } from "@/components/hub-page";
   Products overview, issue #78, tracker task T110.
   Copy is loaded as written from Web Pages / Products / #ATH_WebPage_Products_v0_1.md (Ready for review, v0.1, 30 November 2026).
   The filter is not used. Release is gated on the team's approval of the copy.
+  The three products that are not available yet show as normal cards that are not links, with no grey and no pill
+  (Slade's suggestion, 2 December 2026). The copy file marks them "Not yet available", and that text is no longer shown.
 */
 
 export const metadata: Metadata = {
@@ -55,18 +57,18 @@ const copy: HubCopy = {
           title: "Field Asset Management",
           description:
             "One searchable record of every physical asset, with locations, movements and QR code scanning in the field.",
-          status: "Not yet available",
+          plain: true,
         },
         {
           title: "Sophia Weighbridge",
           description:
             "Tracks each vehicle through the weighbridge, from weigh-in to weigh-out, and records every step against the SAP delivery.",
-          status: "Not yet available",
+          plain: true,
         },
         {
           title: "Mobile Arrivals",
           description: "Mobile check-in for vehicles arriving at a terminal, with document scanning.",
-          status: "Not yet available",
+          plain: true,
         },
       ],
     },
