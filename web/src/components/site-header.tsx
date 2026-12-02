@@ -15,7 +15,7 @@ export function SiteHeader() {
               <Link href="/solutions">Solutions</Link>
               <Link href="/products">Products</Link>
               <Link href="/#about">About</Link>
-              <Link href="/#insights">Insights</Link>
+              <Link href="/insights">Insights</Link>
             </nav>
             <div className="bar-r">
               <a className="btn btn-line" href="#contact">Talk to us</a>
@@ -31,7 +31,7 @@ export function SiteHeader() {
               <Link href="/solutions">Solutions</Link>
               <Link href="/products">Products</Link>
               <Link href="/#about">About</Link>
-              <Link href="/#insights">Insights</Link>
+              <Link href="/insights">Insights</Link>
               <a href="#contact">Talk to us</a>
             </nav>
           </div>
