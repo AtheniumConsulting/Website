@@ -5,6 +5,7 @@ import "./site.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SITE_URL } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 
 const lato = localFont({
   src: [
@@ -35,7 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-ZA" className={`${lato.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col"><SiteHeader />
         {children}
-        <SiteFooter /></body>
+        <SiteFooter />
+        <Analytics /></body>
     </html>
   );
 }
