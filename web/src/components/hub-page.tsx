@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArticleCards, type ArticleCardProps } from "./article-cards";
 import "./hub-page.css";
@@ -18,6 +19,11 @@ export type HubCard = {
   href?: string;
   linkLabel?: string;
   status?: string;
+  // Industries variant (issue #82). A plain card is not a link and is not greyed out. The note sits under the description.
+  plain?: boolean;
+  note?: ReactNode;
+  // Industries variant (issue #82). The rest of a long description, behind a Read more toggle.
+  more?: string;
 };
 
 export type HubCardGroup = {
@@ -45,6 +51,8 @@ export type HubCopy = {
   heroLink?: HubHeroLink;
   groups: HubCardGroup[];
   cta: { line: string; button: string; href: string };
+  // Industries variant (issue #82). "off" gives the card band the off white background.
+  bandTone?: "off";
 };
 
 function Card({ card }: { card: HubCard }) {
@@ -53,6 +61,13 @@ function Card({ card }: { card: HubCard }) {
       <h3>{card.title}</h3>
       {card.subtitle ? <p className="hub-sub">{card.subtitle}</p> : null}
       <p className="hub-desc">{card.description}</p>
+      {card.more ? (
+        <details className="hub-more">
+          <summary>Read more</summary>
+          <p className="hub-desc">{card.more}</p>
+        </details>
+      ) : null}
+      {card.note ? <p className="hub-note">{card.note}</p> : null}
       {card.href && card.linkLabel ? (
         <span className="hub-link">
           {card.linkLabel} <span aria-hidden="true">&rarr;</span>
@@ -69,7 +84,7 @@ function Card({ card }: { card: HubCard }) {
           {body}
         </Link>
       ) : (
-        <div className="hub-card hub-card--later">{body}</div>
+        <div className={card.plain ? "hub-card" : "hub-card hub-card--later"}>{body}</div>
       )}
     </li>
   );
@@ -105,7 +120,7 @@ export function HubPage({ copy }: { copy: HubCopy }) {
       </section>
 
       {copy.groups.length > 0 ? (
-      <section className="hub-band">
+      <section className={copy.bandTone === "off" ? "hub-band hub-band--off" : "hub-band"}>
         <div className="hub-wrap">
           {copy.groups.map((group, i) => (
             <div className="hub-group" key={group.heading ?? i}>
