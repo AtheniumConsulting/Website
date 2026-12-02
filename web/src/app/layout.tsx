@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const lato = localFont({
   src: [
@@ -37,7 +38,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col"><SiteHeader />
         {children}
         <SiteFooter />
-        <Analytics /></body>
+        <Analytics />
+        <SpeedInsights /></body>
     </html>
   );
 }
