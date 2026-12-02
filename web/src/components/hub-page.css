@@ -15,12 +15,6 @@
   color: var(--dark);
 }
 
-/* The shared header is transparent until a script gives it a background. This page keeps it readable over the light band. */
-body:has(.hub-page) .site {
-  background: color-mix(in srgb, var(--black) 92%, transparent);
-  border-bottom-color: var(--hair-d);
-}
-
 .hub-wrap {
   max-width: 1200px;
   margin: 0 auto;
