@@ -52,13 +52,19 @@ Lato only, on a 16 pixel base, at the weights loaded in `web/src/app/layout.tsx`
 
 | Element | Desktop | Mobile | Weight |
 |---|---|---|---|
-| Hero headline | `clamp(40px, 7vw, 72px)`, maximum width 12em | 40px | 900 |
-| H1, H2, H3 | 48, 36, 30px | 36, 28, 24px | 700 |
+| Page headline (H1) | `var(--h1)`, which is `clamp(40px, 7vw, 72px)`, 900, line height 1.08, tracking -0.02em | 40px | 900 |
+| Section headline (H2) | `var(--h2)`, which is `clamp(32px, 4.5vw, 48px)`, 700, line height 1.08, tracking -0.02em | 32px | 700 |
+| H3 | 30px | 24px | 700 |
+| Intro line | `var(--lede)`, 20px | 18px | 300 |
 | H4, H5, H6 | 24, 20, 18px | 20, 18, 18px | 600 |
 | Body, lead, caption | 16, 18, 12px | 16, 18, 12px | 400 |
 | Eyebrow | 12px uppercase, 0.18em tracking | 12px | 600 |
 
 Lines run to 65 to 75 characters. Headings balance their line breaks.
+
+The type tokens sit on `:root` in `web/src/app/site.css`. Home, the hub, service area, legal, product and article pages, and the Thank you and Not found pages all read them, so one change moves every page. The owner chose the Option 9 scale for every page on 2 December 2026 (PR 133). Article body subheadings stay at 28px, because 48px is too large inside running text.
+
+Hero and closing bands use `--black`. The slate `--dark` is for panels and cards inside a band. Every hero carries the quiet network canvas drawn by `page-effects.tsx`. Pages carry no breadcrumb row.
 
 ## Layout
 

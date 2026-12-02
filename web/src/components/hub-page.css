@@ -1,6 +1,6 @@
 /*
   Hub page layout (issues #78 and #83).
-  Matched to the Web Pages preview, which is the build target. Values were measured from the preview in headless Chrome.
+  Layout follows the Web Pages preview. Headline, intro and band colours follow the Option 9 tokens in site.css (PR 133).
   A plain stylesheet, not a CSS Module, because next.config.ts sends every *.css file through the Tailwind loader.
   Every class carries the hub- prefix so nothing clashes with site.css.
   Colours come from the brand tokens that site.css declares on :root. No colour is hard coded here.

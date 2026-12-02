@@ -1,4 +1,4 @@
-/* Full product page (page type 3). The values follow the Web Pages preview, which is the build target.
+/* Full product page (page type 3). The layout follows the Web Pages preview. Headline, intro and band colours follow the Option 9 tokens in site.css (PR 133).
    Every class carries the pp- prefix, so none can clash with site.css.
    Colours come from the brand tokens declared in site.css and globals.css.
    Where a preview value fails a hard accessibility rule, this file keeps a compliant value and says so beside it. */
