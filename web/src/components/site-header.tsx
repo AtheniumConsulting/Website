@@ -12,8 +12,8 @@ export function SiteHeader() {
               <Image className="logo-img" src="/brand/white-horizontal-cropped.svg" width={160} height={40} alt="Athenium" />
             </Link>
             <nav className="nav" aria-label="Main">
-              <Link href="/#solutions">Solutions</Link>
-              <Link href="/#products">Products</Link>
+              <Link href="/solutions">Solutions</Link>
+              <Link href="/products">Products</Link>
               <Link href="/#about">About</Link>
               <Link href="/#insights">Insights</Link>
             </nav>
@@ -28,8 +28,8 @@ export function SiteHeader() {
           </div>
           <div className="mnav" id="mnav">
             <nav aria-label="Mobile">
-              <Link href="/#solutions">Solutions</Link>
-              <Link href="/#products">Products</Link>
+              <Link href="/solutions">Solutions</Link>
+              <Link href="/products">Products</Link>
               <Link href="/#about">About</Link>
               <Link href="/#insights">Insights</Link>
               <a href="#contact">Talk to us</a>
