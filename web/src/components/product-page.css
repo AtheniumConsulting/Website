@@ -199,6 +199,14 @@
 .pp-card:hover {
   box-shadow: 0 4px 12px color-mix(in srgb, var(--dark) 12%, transparent);
 }
+/* Keep the hover shadow transition while a card waits for its scroll reveal. */
+html[data-rv] .pp-card[data-reveal] {
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease),
+    box-shadow 0.2s;
+  transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s;
+}
 
 .pp-card p,
 .pp-item p {
@@ -279,6 +287,19 @@
 .pp-ctabtn {
   margin-top: 24px;
   margin-bottom: 12px;
+}
+
+/* The ripple sits behind the closing button, as on Home. The band clips it on narrow screens. */
+.pp-cta {
+  overflow: hidden;
+}
+.pp-ctawrap {
+  position: relative;
+  display: inline-block;
+}
+.pp-ctawrap .pp-btn {
+  position: relative;
+  z-index: 1;
 }
 
 @media (max-width: 900px) {
