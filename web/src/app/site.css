@@ -277,7 +277,7 @@ html[data-rv] .stack8.in .lv8{opacity:1;transform:none}
 .crumb a{display:inline-block;padding:8px 2px}
 ::selection{background:var(--gold);color:var(--black)}
 html{scrollbar-color:var(--grey) var(--black);accent-color:var(--gold)}
-@media (max-width:639px){.stage{height:500px}.plane{height:112px;padding:14px 18px}.plane b{font-size:12px}.plane span.s{font-size:14px}}
+@media (max-width:639px){.stage{height:500px}.plane{height:112px;padding:14px 18px}.plane b{font-size:14px}.plane span.s{font-size:14px}}
 h1,h2,h3{text-wrap:balance}.lede,.sechead p{text-wrap:pretty}
 
 /* AOP product page, from ATH_WebsiteDesign_T063_Option9_AOP_v0_2.html.
@@ -367,3 +367,11 @@ html[data-rv] .lvl .bar8{transform:none}}
 
 /* Home hero fills the viewport on laptops and desktops. The content is centred in the space. */
 @media (min-width:1024px){.hero.full{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-bottom:48px}}
+
+/* Home proof row: a gold rule above the three statements and hairline dividers between them. */
+.proof3.plain{border-top:3px solid var(--gold);padding-top:40px}
+.proof3.plain article{padding:0 var(--gut)}
+.proof3.plain article+article{border-top:1px solid var(--hair);padding-top:24px}
+@media (min-width:1024px){.proof3.plain article+article{border-top:0;padding-top:0;border-left:1px solid var(--hair)}}
+/* The link arrow also moves when the whole card is hovered. */
+.card:hover .tlink svg{transform:translateX(4px)}
