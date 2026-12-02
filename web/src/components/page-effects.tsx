@@ -381,7 +381,7 @@ function setupStack(): Cleanup {
 
 // Frame shown when the reader asks for reduced motion.
 const STILL_FRAME: Record<string, number> = { beam: 60, orbit: 150, seal: 120, track: 345, scan: 120, ripple: 60,
-  "aop-hero": 285, "epod-hero": 310, "wsraas-hero": 262, "move-to-s4hana": 290, "extend-and-innovate": 290, "run-and-support": 290,
+  "home-hero": 330, "aop-hero": 285, "epod-hero": 310, "wsraas-hero": 262, "move-to-s4hana": 290, "extend-and-innovate": 290, "run-and-support": 290,
   "industries-hero": 270 };
 
 function setupLottie(): Cleanup {
