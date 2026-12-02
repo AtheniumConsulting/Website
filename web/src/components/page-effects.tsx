@@ -19,13 +19,33 @@ function setupHeader(): Cleanup {
   const cleanups: Cleanup[] = [];
 
   if (btn && menu) {
-    const onClick = () => {
-      const open = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!open));
-      menu.classList.toggle("open", !open);
+    const setOpen = (open: boolean) => {
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.classList.toggle("open", open);
     };
+    const onClick = () => setOpen(btn.getAttribute("aria-expanded") !== "true");
+    // The header persists between pages, so close the menu when a link in it is used.
+    const onMenuClick = (e: MouseEvent) => {
+      if ((e.target as Element).closest("a")) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        btn.focus();
+      }
+    };
+    const onPop = () => setOpen(false);
     btn.addEventListener("click", onClick);
-    cleanups.push(() => btn.removeEventListener("click", onClick));
+    menu.addEventListener("click", onMenuClick);
+    addEventListener("keydown", onKey);
+    addEventListener("popstate", onPop);
+    cleanups.push(() => {
+      btn.removeEventListener("click", onClick);
+      menu.removeEventListener("click", onMenuClick);
+      removeEventListener("keydown", onKey);
+      removeEventListener("popstate", onPop);
+    });
   }
 
   if (site) {
