@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return redirects;
   },
+  // Article header images come from the Sanity image host.
+  images: { remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

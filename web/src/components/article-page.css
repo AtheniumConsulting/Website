@@ -1,0 +1,273 @@
+/*
+  Article page (issue #84). A plain stylesheet, not a CSS Module, because next.config.ts sends every *.css file
+  through the Tailwind loader. Every class carries the ar- prefix. Colours come from the brand tokens declared on :root.
+  Text never falls below 12px, tap targets are at least 44px, and eyebrows are gold on dark and brand dark on light.
+*/
+
+.ar-page {
+  background: var(--white);
+  color: var(--dark);
+}
+
+/* The shared header is transparent until a script gives it a background, so this page sets one that stays readable. */
+body:has(.ar-page) .site {
+  background: color-mix(in srgb, var(--black) 92%, transparent);
+  border-bottom-color: var(--hair-d);
+}
+
+.ar-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.ar-narrow {
+  max-width: 808px;
+}
+
+.ar-page p {
+  margin-bottom: 12px;
+}
+
+/* Header */
+.ar-hero {
+  background: var(--dark);
+  color: var(--white);
+  padding: 142px 0 64px;
+}
+.ar-hero :focus-visible,
+.ar-cta :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.ar-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 14px;
+  color: color-mix(in srgb, var(--white) 70%, transparent);
+}
+.ar-crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: color-mix(in srgb, var(--white) 85%, transparent);
+  text-decoration: underline;
+}
+.ar-crumb > span {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+}
+.ar-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.ar-hero h1 {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: normal;
+  text-wrap: balance;
+  margin-bottom: 16px;
+}
+.ar-lede {
+  font-size: 18px;
+  font-weight: 300;
+}
+.ar-page .ar-meta {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--white) 75%, transparent);
+  margin: 16px 0 0;
+}
+.ar-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-top: 40px;
+}
+
+/* Body */
+.ar-body {
+  padding: 64px 0;
+}
+.ar-body h2 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: normal;
+  margin: 40px 0 12px;
+}
+.ar-body .ar-narrow > div:first-child h2 {
+  margin-top: 0;
+}
+.ar-body h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 24px 0 8px;
+}
+.ar-body p,
+.ar-body li {
+  font-size: 18px;
+  line-height: 1.7;
+}
+.ar-body ul,
+.ar-body ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+.ar-body a {
+  color: var(--dark);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.ar-body a:focus-visible {
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+.ar-quote {
+  border-left: 4px solid var(--gold);
+  margin: 32px 0;
+  padding: 8px 0 8px 24px;
+}
+.ar-body .ar-quote p {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Related */
+.ar-related {
+  background: var(--off);
+  border-top: 1px solid var(--hair);
+  padding: 56px 0;
+}
+.ar-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 901px) {
+  .ar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 24px;
+  color: var(--dark);
+  text-decoration: none;
+  transition: box-shadow 0.2s;
+}
+.ar-card:hover {
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--dark) 12%, transparent);
+}
+.ar-card:focus-visible {
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+.ar-kind {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.ar-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+.ar-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Closing call to action */
+.ar-cta {
+  background: var(--dark);
+  color: var(--white);
+  text-align: center;
+  padding: 72px 0;
+}
+.ar-cta h2 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+  margin: 0 auto 24px;
+  max-width: 760px;
+}
+.ar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+/* The orange hover fails contrast against dark text, so the hover underlines instead. */
+.ar-btn:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 639px) {
+  .ar-hero {
+    padding: 112px 0 48px;
+  }
+  .ar-hero h1 {
+    font-size: 32px;
+  }
+  .ar-body {
+    padding: 48px 0;
+  }
+  .ar-body h2,
+  .ar-cta h2 {
+    font-size: 24px;
+  }
+  .ar-body .ar-quote p {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-card {
+    transition: none;
+  }
+}
