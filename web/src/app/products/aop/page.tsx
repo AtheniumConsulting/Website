@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "AOP grounds an AI engine in Athenium's own SAP methods, so every Clean Core answer is expert, audited and reviewed by a person.",
 };
 
-// Sample copy from design Option 9. Final copy comes from Sanity.
+// Sample copy from design Option 9. The approved AOP copy (T070) replaces it.
 export default function AopPage() {
   return (
     <>

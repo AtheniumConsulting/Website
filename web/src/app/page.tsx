@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Athenium moves, extends and runs SAP for oil and gas, mining and FMCG, on a clean core that stays clean.",
 };
 
-// Sample copy from design Option 9. Final copy comes from Sanity (issues 36 and 37).
+// Sample copy from design Option 9. The approved copy replaces it under issue 67. Only Insights comes from Sanity.
 export default function Home() {
   return (
     <>

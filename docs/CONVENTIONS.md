@@ -7,7 +7,7 @@ How work is named, written and organised in this repository.
 | Path | Holds |
 |---|---|
 | `web/` | The Next.js website |
-| `studio/` | The Sanity Studio and content schemas |
+| `studio/` | The Sanity Studio and the Insights article schema |
 | `docs/` | The foundation documents listed in [CLAUDE.md](../CLAUDE.md) |
 | `BRAND.md`, `LESSONS.md`, `README.md`, `CLAUDE.md` | Root documents |
 
@@ -40,7 +40,7 @@ How work is named, written and organised in this repository.
 - Components live beside the page that first needs them. Move one to a shared folder only when a second page uses it.
 - Fonts are the local Lato files in `web/src/fonts`, loaded in `web/src/app/layout.tsx`. The document language is `en-ZA`.
 - Icons are Lucide line icons in one colour.
-- Content comes from Sanity. Copy does not live in components, apart from sample copy flagged as sample.
+- Page copy lives in the page code. Only Insights articles come from Sanity. Sample copy stays flagged as sample until the approved text replaces it.
 - Every image has alt text. Every page sets a search title (60 characters at most) and a search description (155 characters at most).
 - Remove imports, variables and functions that your own change made unused, and nothing else.
 
@@ -62,6 +62,11 @@ All copy and documents use South African English in the Athenium voice. It is st
 
 The Writing Guide (`ATH_WebsiteContent_WritingGuide_v0_1.md` in the Lighthouse) is the source for these rules. Page sections, fields and word counts come from `ATH_WebsiteContent_PageStructure_v0_1.md`.
 
-## Sanity content model
+## Page content and Sanity
 
-Page types: home, service area, product (full and short), service (full and short), hub, article, contact, utility, thank you and page not found. Every page carries the common fields: title, slug, search title, search description, share image, service area or pillar, industry tags, page owner, approval status, permission status and last reviewed. The full field list is in the page structure document.
+Sanity is for the Insights blog only. The owner parked page content in Sanity on 2 December 2026, so the other pages carry their copy in the page code.
+
+- Copy comes from the approved page text in the Lighthouse. Keep each page's copy in one place beside the page, not scattered through components.
+- Each page still follows the sections, fields and word counts in the page structure document, including the common fields: title, slug, search title, search description, share image, service area or pillar, industry tags, page owner, approval status, permission status and last reviewed.
+- Approval status and permission status are checked in the page issue and the tracker before release, because they are not fields in a CMS for these pages.
+- The Insights article type holds the article fields from the page structure document.

@@ -25,7 +25,7 @@ The 11 December launch date left no room to wait for an approved design before s
 
 ## Update recorded on 2 December 2026
 
-The owner chose design Option 9 on 2 December 2026, and Francois still records the choice under T064. Lesson 2 now permits what the approved design needs: the page build, the building blocks and the Sanity content types. Tests and CI still wait until the owner asks for them.
+The owner chose design Option 9 on 2 December 2026, and Francois still records the choice under T064. Lesson 2 now permits what the approved design needs: the page build and the building blocks. On the same day the owner narrowed Sanity to the Insights blog and parked page content in Sanity, so only the article type is built there. Tests and CI still wait until the owner asks for them.
 
 The owner also directed that work is committed straight to `main` for now, without pull requests, so that the launch date holds. The rule in CLAUDE.md that says to use one pull request per task and never push to `main` has not been changed. Each direct commit is therefore an owner-approved exception. The owner decides when pull requests resume.
 

@@ -34,7 +34,7 @@ Offerings follow the Tier List in the tracker. Tier 1 offerings get a full page,
 
 ## Technical
 
-- Next.js app in `web/`, deployed on Vercel. Sanity Studio in `studio/`, project `vi3hulky`, dataset `production`.
+- Next.js app in `web/`, deployed on Vercel. Sanity Studio in `studio/`, project `vi3hulky`, dataset `production`, used for the Insights blog only.
 - DNS is held at xneelo. Only the `athenium.co.za` and `www` records change. Nameservers and mail records stay.
 - Company email runs on Microsoft 365 and must not be affected.
 - The old site stays running at xneelo until hypercare ends. Cancelling that hosting is a commercial decision for Claire Kleyn.

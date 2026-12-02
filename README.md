@@ -33,4 +33,4 @@ Then open http://localhost:3000.
 
 ## Next
 
-Define the Sanity content types, build the remaining page layouts, the enquiry form and the redirects, then test and launch. Francois records the design choice under T064 and gives the go decision under T021. The team keeps authority over the four control points in CLAUDE.md.
+Build the remaining pages with their copy in the page code, add the Insights blog in Sanity, then build the enquiry form and the redirects, then test and launch. Francois records the design choice under T064 and gives the go decision under T021. The team keeps authority over the four control points in CLAUDE.md.

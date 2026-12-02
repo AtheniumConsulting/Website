@@ -39,7 +39,7 @@ The team decides these. Stop and ask before acting on any of them.
 - No unproven figures. If a percentage or outcome is not verified, leave it out.
 - Describe hackathon results as podium finishes, never as wins.
 - Use a descriptor instead of a client name, for example "a major downstream fuel retailer".
-- Every page carries an approval status and a permission status in Sanity. A page with an uncleared claim does not publish.
+- Every page has an approval status and a permission status, recorded in its issue and the tracker. An Insights article also carries them in Sanity. A page with an uncleared claim does not publish.
 
 ## When a guardrail and a deadline collide
 

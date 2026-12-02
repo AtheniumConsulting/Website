@@ -7,7 +7,7 @@ A short map of how the website fits together. It records what exists today and w
 | Part | Where | Status |
 |---|---|---|
 | Website | `web/`, Next.js with Tailwind and local Lato fonts | Home and AOP pages ported from Option 9 and on `main`. Content is sample copy |
-| Content editor | `studio/`, Sanity Studio, project `vi3hulky`, dataset `production`, host `athenium-website` | Empty schema list |
+| Content editor | `studio/`, Sanity Studio, project `vi3hulky`, dataset `production`, host `athenium-website` | Empty schema list. Used for the Insights blog only. Page content in Sanity is parked |
 | Hosting | Vercel, with a test site (T119) | Test site exists. Production domain not yet added |
 | DNS | xneelo, records for athenium.co.za and www | Unchanged until launch day |
 | Company email | Microsoft 365 | Must not change |
@@ -16,7 +16,7 @@ A short map of how the website fits together. It records what exists today and w
 
 ## Data flow
 
-Editors write and approve pages in Sanity Studio. The Next.js app reads published content from Sanity and renders it with the building blocks from the design. Vercel builds and serves the app. Visitors reach it through athenium.co.za, and a form submission goes to the named Microsoft 365 mailbox.
+Page copy lives in the page code, taken from the approved page text in the Lighthouse. Only the Insights blog is written in Sanity Studio, and the Next.js app reads published articles from Sanity. Pages render with the building blocks from the design. Vercel builds and serves the app. Visitors reach it through athenium.co.za, and a form submission goes to the named Microsoft 365 mailbox.
 
 ## Structure of `web/`
 
@@ -37,11 +37,11 @@ What the launch issues still build toward. Nothing below exists until its issue 
 
 ## Planned structure of `studio/`
 
-Schema types in `studio/schemaTypes/` for home, service area, product, service, hub, article, contact, utility, thank you and page not found, with the common fields from the page structure document (issue #36).
+One article type in `studio/schemaTypes/` for the Insights blog, with the article fields from the page structure document (issues #83 to #85). The page types for home, service area, product, service, hub, contact, utility, thank you and page not found are parked (issue #36).
 
 ## Decisions already made
 
-- Sanity is the content editor. The enquiry destination is a shared Microsoft 365 mailbox, subject to T017.
+- Sanity is for the Insights blog only. Page content in Sanity is parked by the owner (2 December 2026). The enquiry destination is a shared Microsoft 365 mailbox, subject to T017.
 - Only the two website DNS records change at launch.
 - The old site stays at xneelo until hypercare ends.
 - The Option 9 design is the build target. See [DESIGN.md](./DESIGN.md).

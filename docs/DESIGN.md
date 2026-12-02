@@ -8,7 +8,7 @@ The decided design is Option 9. Its source files are in the Lighthouse, 02.Conte
 
 The team chose Option 9 on 2 December 2026. Francois still records the choice in the tracker under T064. The style rules come from the Athenium Web Style Sheet (`ATH_WebStyleSheet_T062_v0_2.md`), which follows the Athenium Design System. Where this document and the Option 9 files differ, the Option 9 files describe what the team saw and approved, and this document records the rules to build to. Raise any difference with the owner.
 
-Copy in the Option 9 files is sample copy. The final copy comes from Sanity.
+Copy in the Option 9 files is sample copy. The final copy comes from the approved page text in the Lighthouse and sits in the page code. Only Insights articles come from Sanity.
 
 ## Implementation status
 
@@ -74,7 +74,7 @@ Lines run to 65 to 75 characters. Headings balance their line breaks.
 - Focus ring: 2 pixels with a 2 pixel offset, dark on light and gold on dark. Disabled sits at 40 percent opacity.
 - One primary button per page, taken from the approved list in the Writing Guide.
 
-**Status tags.** Small labels on cards and proof items: Delivered, Live, Demo-ready, Projected, Roadmap, and ATHENIUM IP. They map to the evidence tag in Sanity.
+**Status tags.** Small labels on cards and proof items: Delivered, Live, Demo-ready, Projected, Roadmap, and ATHENIUM IP. They map to the evidence tag on each proof item.
 
 **Cards.** Route cards are not numbered, because they have no sequence. The four phases are numbered 01 to 04 because the order matters.
 
