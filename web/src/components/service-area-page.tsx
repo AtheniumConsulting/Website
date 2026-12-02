@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { stagger } from "@/lib/reveal";
+import { RevealEffects } from "./page-effects";
 import "./hub-page.css";
 import "./service-area-page.css";
 
@@ -75,9 +77,9 @@ function TextColumn({ eyebrow, heading, paragraphs }: { eyebrow: string; heading
   );
 }
 
-function LinkCard({ title, description, label, href }: { title: string; description?: string; label: string; href: string }) {
+function LinkCard({ title, description, label, href, index }: { title: string; description?: string; label: string; href: string; index: number }) {
   return (
-    <li>
+    <li data-reveal style={stagger(index)}>
       <Link className="hub-card" href={href}>
         <h3>{title}</h3>
         {description ? <p className="hub-desc">{description}</p> : null}
@@ -139,11 +141,11 @@ export function ServiceAreaPage({ copy }: { copy: ServiceAreaCopy }) {
           <div className="hub-group">
             <p className="hub-eyebrow hub-eyebrow--light">Services</p>
             <ul className="hub-grid sa-first">
-              {available.map((s) => (
-                <LinkCard title={s.title} description={s.description} label={s.linkLabel ?? ""} href={s.href ?? ""} key={s.title} />
+              {available.map((s, n) => (
+                <LinkCard title={s.title} description={s.description} label={s.linkLabel ?? ""} href={s.href ?? ""} index={n} key={s.title} />
               ))}
-              {comingSoon.map((s) => (
-                <li key={s.title}>
+              {comingSoon.map((s, n) => (
+                <li key={s.title} data-reveal style={stagger(available.length + n)}>
                   <div className="hub-card">
                     <h3>{s.title}</h3>
                     <p className="hub-desc">{s.description}</p>
@@ -161,8 +163,8 @@ export function ServiceAreaPage({ copy }: { copy: ServiceAreaCopy }) {
             <div className="hub-group">
               <p className="hub-eyebrow hub-eyebrow--light">Proof</p>
               <ul className="hub-grid sa-first">
-                {copy.proof.map((item) => (
-                  <li key={item.text}>
+                {copy.proof.map((item, n) => (
+                  <li key={item.text} data-reveal style={stagger(n)}>
                     <div className="hub-card">
                       <p className="hub-desc">{item.text}</p>
                       {item.tag ? <span className={`sa-tag sa-tag-${item.tag.toLowerCase()}`}>{item.tag}</span> : null}
@@ -182,11 +184,11 @@ export function ServiceAreaPage({ copy }: { copy: ServiceAreaCopy }) {
           <div className="hub-group">
             <p className="hub-eyebrow hub-eyebrow--light">Related products and insights</p>
             <ul className="hub-grid sa-first">
-              {copy.relatedProducts.map((p) => (
-                <LinkCard title={p.name} label="View product" href={p.href} key={p.name} />
+              {copy.relatedProducts.map((p, n) => (
+                <LinkCard title={p.name} label="View product" href={p.href} index={n} key={p.name} />
               ))}
-              {copy.relatedInsights.map((a) => (
-                <LinkCard title={a.title} label="Read article" href={a.href} key={a.title} />
+              {copy.relatedInsights.map((a, n) => (
+                <LinkCard title={a.title} label="Read article" href={a.href} index={copy.relatedProducts.length + n} key={a.title} />
               ))}
             </ul>
           </div>
@@ -203,6 +205,7 @@ export function ServiceAreaPage({ copy }: { copy: ServiceAreaCopy }) {
           </p>
         </div>
       </section>
+      <RevealEffects />
     </main>
   );
 }

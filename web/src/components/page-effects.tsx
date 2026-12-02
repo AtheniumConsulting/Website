@@ -397,8 +397,15 @@ function setupLottie(): Cleanup {
         entries.forEach((entry) => {
           const anim = items.get(entry.target);
           if (!anim) return;
-          if (entry.isIntersecting) anim.play();
-          else anim.pause();
+          if (entry.isIntersecting) {
+            // An animation marked data-lot-loop="false" plays once, the first time it is seen, and holds its still frame.
+            if (entry.target.getAttribute("data-lot-loop") === "false") {
+              const still = STILL_FRAME[entry.target.getAttribute("data-lot") ?? ""];
+              if (still) anim.playSegments([0, still], true);
+              else anim.play();
+              observer?.unobserve(entry.target);
+            } else anim.play();
+          } else anim.pause();
         });
       });
     }
@@ -413,7 +420,7 @@ function setupLottie(): Cleanup {
         const anim = lottie.loadAnimation({
           container: host,
           renderer: "svg",
-          loop: true,
+          loop: host.getAttribute("data-lot-loop") !== "false",
           autoplay: false,
           animationData: data,
           rendererSettings: { preserveAspectRatio: data._par || "xMidYMid meet" },
@@ -439,6 +446,13 @@ function setupLottie(): Cleanup {
 // The shared header renders on every page, so it owns its menu and scroll behaviour.
 export function HeaderEffects() {
   useEffect(() => setupHeader(), []);
+
+  return null;
+}
+
+// The scroll reveal on its own, for pages that have no canvas or Lottie layers and need not download them.
+export function RevealEffects() {
+  useEffect(() => setupReveal(), []);
 
   return null;
 }

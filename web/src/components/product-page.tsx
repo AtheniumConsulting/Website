@@ -1,5 +1,6 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
+import { stagger } from "@/lib/reveal";
 import { PageEffects } from "./page-effects";
 import "./product-page.css";
 
@@ -46,7 +47,7 @@ export type ProductCopy = {
   // each with the short label the copy file gives it in place of an evidence tag.
   features: {
     heading: string;
-    items: { title: string; description: string; icon: IconKey }[];
+    items: { title: string; description: string; icon: IconKey; seal?: boolean }[];
     inDevelopment?: {
       heading: string;
       items: { title: string; description: string; label: string; icon: IconKey }[];
@@ -61,6 +62,16 @@ export type ProductCopy = {
   proof?: { heading: string; items: { text: string; tag?: EvidenceTag }[] };
   // Closing call to action
   closing: { line: string; button: string };
+  // Optional motion from design Option 9. Each part reuses a layer that Home already uses.
+  // hero: what moves inside the dashed box. cleanCoreScan: the scan line behind the clean core band.
+  // statusTrack: the progress track above the features. proofUnderline: a gold line that draws under each proof item.
+  // A feature with seal set draws the seal once in place of its icon.
+  motion?: {
+    hero?: "beam" | "signature" | "flow";
+    cleanCoreScan?: boolean;
+    statusTrack?: boolean;
+    proofUnderline?: boolean;
+  };
 };
 
 const icons: Record<IconKey, ReactNode> = {
@@ -202,10 +213,14 @@ const icons: Record<IconKey, ReactNode> = {
   ),
 };
 
-// Staggers the scroll reveal across a row of cards. The reveal itself lives in page-effects.tsx.
-const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
-
-function Icon({ name }: { name: IconKey }) {
+function Icon({ name, seal }: { name: IconKey; seal?: boolean }) {
+  if (seal) {
+    return (
+      <span className="pp-icon pp-icon--seal" aria-hidden="true">
+        <span className="lot pp-seal" data-lot="seal" data-lot-loop="false"></span>
+      </span>
+    );
+  }
   return (
     <span className="pp-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -237,6 +252,20 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
           </div>
           {/* The dashed placeholder with visible alt text stays until the T047 illustration arrives. */}
           <div className="pp-placeholder" role="img" aria-label={copy.heroAlt}>
+            {copy.motion?.hero === "beam" ? <span className="lot lot-beam" data-lot="beam" aria-hidden="true"></span> : null}
+            {copy.motion?.hero === "signature" ? (
+              <svg className="pp-sign" viewBox="0 0 200 60" aria-hidden="true">
+                <path
+                  pathLength={1}
+                  d="M10 42 C 20 8, 32 8, 29 38 S 42 52, 54 28 C 60 12, 66 30, 64 40 S 80 48, 92 30 S 106 18, 110 38 C 114 54, 128 46, 134 30 S 152 18, 162 34 L 190 30"
+                />
+              </svg>
+            ) : null}
+            {copy.motion?.hero === "flow" ? (
+              <svg className="pp-flow" viewBox="0 0 200 8" aria-hidden="true">
+                <line x1="4" y1="4" x2="196" y2="4" />
+              </svg>
+            ) : null}
             <span aria-hidden="true">{copy.heroAlt}</span>
           </div>
         </div>
@@ -256,10 +285,11 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
         <div className="pp-wrap">
           <p className="pp-eyebrow">What it does</p>
           <h2 className="pp-h2">{copy.features.heading}</h2>
+          {copy.motion?.statusTrack ? <div className="lot lot-track" data-lot="track" aria-hidden="true"></div> : null}
           <div className="pp-grid pp-g3">
             {copy.features.items.map((f, i) => (
               <div className="pp-card" key={f.title} data-reveal style={stagger(i)}>
-                <Icon name={f.icon} />
+                <Icon name={f.icon} seal={f.seal} />
                 <h3 className="pp-h3">{f.title}</h3>
                 <p>{f.description}</p>
               </div>
@@ -283,7 +313,8 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
         </div>
       </section>
 
-      <section className="pp-band pp-light">
+      <section className={copy.motion?.cleanCoreScan ? "pp-band pp-light pp-scanband" : "pp-band pp-light"}>
+        {copy.motion?.cleanCoreScan ? <span className="lot lot-scan" data-lot="scan" aria-hidden="true"></span> : null}
         <div className="pp-wrap pp-narrow">
           <p className="pp-eyebrow">Clean core</p>
           <h2 className="pp-h2">{copy.cleanCore.heading}</h2>
@@ -312,7 +343,9 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
           <div className="pp-wrap">
             <p className="pp-eyebrow">Proof</p>
             <h2 className="pp-h2">{copy.proof.heading}</h2>
-            <div className={copy.proof.items.length === 1 ? "pp-grid pp-one" : "pp-grid pp-g2"}>
+            <div
+              className={`${copy.proof.items.length === 1 ? "pp-grid pp-one" : "pp-grid pp-g2"}${copy.motion?.proofUnderline ? " pp-underline" : ""}`}
+            >
               {copy.proof.items.map((item, i) => (
                 <div className="pp-item" key={item.text} data-reveal style={stagger(i)}>
                   <p>{item.text}</p>

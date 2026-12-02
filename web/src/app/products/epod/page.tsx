@@ -121,6 +121,7 @@ const copy: ProductCopy = {
     line: "See ePOD run a fuel delivery from dispatch to signature.",
     button: "Request a demo",
   },
+  motion: { hero: "signature", statusTrack: true },
 };
 
 export default function EpodPage() {

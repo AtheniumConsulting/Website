@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { stagger } from "@/lib/reveal";
 import { ArticleCards, type ArticleCardProps } from "./article-cards";
+import { PageEffects, RevealEffects } from "./page-effects";
 import "./hub-page.css";
 
 /*
@@ -53,9 +55,11 @@ export type HubCopy = {
   cta: { line: string; button: string; href: string };
   // Industries variant (issue #82). "off" gives the card band the off white background.
   bandTone?: "off";
+  // A quiet network canvas behind the hero, as on Home. Used by the Solutions overview.
+  heroNetwork?: boolean;
 };
 
-function Card({ card }: { card: HubCard }) {
+function Card({ card, index }: { card: HubCard; index: number }) {
   const body = (
     <>
       <h3>{card.title}</h3>
@@ -78,7 +82,7 @@ function Card({ card }: { card: HubCard }) {
   );
 
   return (
-    <li>
+    <li data-reveal style={stagger(index)}>
       {card.href ? (
         <Link className="hub-card" href={card.href}>
           {body}
@@ -93,7 +97,8 @@ function Card({ card }: { card: HubCard }) {
 export function HubPage({ copy }: { copy: HubCopy }) {
   return (
     <main id="main" className="hub-page">
-      <section className="hub-dark hub-hero">
+      <section className={copy.heroNetwork ? "hub-dark hub-hero hub-hero--net" : "hub-dark hub-hero"}>
+        {copy.heroNetwork ? <canvas className="net" aria-hidden="true"></canvas> : null}
         <div className="hub-wrap">
           <nav className="hub-crumb" aria-label="Breadcrumb">
             {copy.crumbs.map((c) => (
@@ -131,8 +136,8 @@ export function HubPage({ copy }: { copy: HubCopy }) {
                 <ArticleCards cards={group.articles} />
               ) : (
                 <ul className="hub-grid">
-                  {(group.cards ?? []).map((card) => (
-                    <Card card={card} key={card.title} />
+                  {(group.cards ?? []).map((card, n) => (
+                    <Card card={card} index={n} key={card.title} />
                   ))}
                 </ul>
               )}
@@ -152,6 +157,7 @@ export function HubPage({ copy }: { copy: HubCopy }) {
           </p>
         </div>
       </section>
+      {copy.heroNetwork ? <PageEffects /> : <RevealEffects />}
     </main>
   );
 }

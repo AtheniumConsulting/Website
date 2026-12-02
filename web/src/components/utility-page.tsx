@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { stagger } from "@/lib/reveal";
+import { PageEffects, RevealEffects } from "./page-effects";
 import "./hub-page.css";
 import "./utility-page.css";
 
@@ -33,6 +35,8 @@ export type UtilityCopy = {
   introduction?: string;
   sections: UtilitySection[];
   closing: { line: string; button: string };
+  // The ripple behind the closing button, as on Home. About uses it. The legal pages do not.
+  closingRipple?: boolean;
 };
 
 // Runs of paragraphs sit together, stacked one below the other.
@@ -71,8 +75,8 @@ function Content({ item }: { item: Group }) {
     case "list":
       return (
         <ul className="hub-grid">
-          {block.items.map((entry) => (
-            <li key={entry.text}>
+          {block.items.map((entry, n) => (
+            <li key={entry.text} data-reveal style={stagger(n)}>
               <div className="hub-card">
                 {entry.lead ? <h3>{entry.lead}</h3> : null}
                 <p className="hub-desc">{entry.text}</p>
@@ -84,8 +88,8 @@ function Content({ item }: { item: Group }) {
     case "proof":
       return (
         <ul className="hub-grid">
-          {block.items.map((entry) => (
-            <li key={entry.text}>
+          {block.items.map((entry, n) => (
+            <li key={entry.text} data-reveal style={stagger(n)}>
               <div className="hub-card">
                 <p className="hub-desc">{entry.text}</p>
                 <Tag tag={entry.tag} />
@@ -141,12 +145,22 @@ export function UtilityPage({ copy }: { copy: UtilityCopy }) {
         <div className="hub-wrap">
           <h2>{copy.closing.line}</h2>
           <p>
-            <a className="hub-btn" href="#contact">
-              {copy.closing.button}
-            </a>
+            {copy.closingRipple ? (
+              <span className="hub-ctawrap">
+                <span className="lot lot-ripple" data-lot="ripple" aria-hidden="true"></span>
+                <a className="hub-btn" href="#contact">
+                  {copy.closing.button}
+                </a>
+              </span>
+            ) : (
+              <a className="hub-btn" href="#contact">
+                {copy.closing.button}
+              </a>
+            )}
           </p>
         </div>
       </section>
+      {copy.closingRipple ? <PageEffects /> : <RevealEffects />}
     </main>
   );
 }

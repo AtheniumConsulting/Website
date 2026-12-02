@@ -57,6 +57,7 @@ const copy: HubCopy = {
     button: "Talk to us",
     href: "#contact",
   },
+  heroNetwork: true,
 };
 
 export default function SolutionsPage() {
