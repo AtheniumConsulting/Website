@@ -1,0 +1,103 @@
+/* Shared styles for the thank-you page and the page-not-found page. Prefixed with sp- because CSS modules do not work with the Turbopack css rule in next.config.ts. */
+.sp-hero {
+  background: #0f1419;
+  color: #ffffff;
+  text-align: center;
+  padding: 160px 24px 96px;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sp-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #fba91a;
+  margin-bottom: 16px;
+}
+
+.sp-title {
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 12em;
+  margin: 0 auto 24px;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.sp-lede {
+  font-size: 20px;
+  line-height: 1.55;
+  font-weight: 300;
+  max-width: 32em;
+  margin: 0 auto 32px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 32px;
+}
+
+.sp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: 4px;
+  background: #fba91a;
+  color: #2d363f;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.sp-button:hover,
+.sp-button:active {
+  background: #ef5828;
+}
+
+.sp-button:active {
+  box-shadow: inset 0 0 0 2px #2d363f;
+}
+
+.sp-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #fba91a;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.sp-button:focus-visible,
+.sp-link:focus-visible {
+  outline: 2px solid #fba91a;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-button {
+    transition: none;
+  }
+}

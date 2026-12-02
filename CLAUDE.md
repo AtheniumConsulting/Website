@@ -12,6 +12,7 @@ Read the ones that apply before you start. They hold the detail that this file o
 - [docs/DESIGN.md](./docs/DESIGN.md) holds the design method, the brand styling and the Option 9 reference.
 - [docs/PAGE-BUILD.md](./docs/PAGE-BUILD.md) holds the method for building a page, with the Lighthouse source paths and the page map.
 - [docs/CICD.md](./docs/CICD.md) holds the change flow, checks, release, rollback and secrets handling.
+- [docs/DOMAIN-SWITCH.md](./docs/DOMAIN-SWITCH.md) holds the runbook for moving athenium.co.za to Vercel, with the undo.
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) holds the map of parts and data flow.
 - [BRAND.md](./BRAND.md) holds the brand values the site must carry.
 
