@@ -221,7 +221,7 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
                 {copy.features.inDevelopment.items.map((f) => (
                   <div className="pp-card" key={f.title}>
                     <Icon name={f.icon} />
-                    <h3 className="pp-h3">{f.title}</h3>
+                    <h4 className="pp-h3">{f.title}</h4>
                     <p>{f.description}</p>
                     <span className="pp-tag pp-tag-roadmap">{f.label}</span>
                   </div>
