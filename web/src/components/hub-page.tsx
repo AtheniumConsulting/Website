@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { ArticleCards, type ArticleCard } from "./article-cards";
 import "./hub-page.css";
 
 /*
   Shared hub page layout (page structure type 5).
   Built under issue #78 for the Products overview. The Insights hub (#83) reuses it by passing its own HubCopy.
   A card with an href is a link. A card without one renders greyed out, with its status pill.
+  A group can carry articles instead of cards. Articles render with the shared ArticleCards component.
+  The hero can carry one link, used by the Insights hub for its LinkedIn link.
 */
 
 export type HubCard = {
@@ -19,7 +22,15 @@ export type HubCard = {
 export type HubCardGroup = {
   eyebrow?: string;
   heading?: string;
-  cards: HubCard[];
+  cards?: HubCard[];
+  articles?: ArticleCard[];
+};
+
+export type HubHeroLink = {
+  label: string;
+  href: string;
+  // Opens in a new tab. The note is read aloud to screen reader users and is not shown.
+  newTabNote?: string;
 };
 
 export type HubCopy = {
@@ -28,6 +39,7 @@ export type HubCopy = {
   eyebrow: string;
   headline: string;
   introduction: string;
+  heroLink?: HubHeroLink;
   groups: HubCardGroup[];
   cta: { line: string; button: string; href: string };
 };
@@ -77,6 +89,15 @@ export function HubPage({ copy }: { copy: HubCopy }) {
           <p className="hub-eyebrow hub-eyebrow--dark">{copy.eyebrow}</p>
           <h1>{copy.headline}</h1>
           <p className="hub-lede">{copy.introduction}</p>
+          {copy.heroLink ? (
+            <p className="hub-herolink">
+              <a href={copy.heroLink.href} target="_blank" rel="noopener noreferrer">
+                {copy.heroLink.label}
+                <span aria-hidden="true"> &rarr;</span>
+                {copy.heroLink.newTabNote ? <span className="hub-sr"> {copy.heroLink.newTabNote}</span> : null}
+              </a>
+            </p>
+          ) : null}
         </div>
       </section>
 
@@ -86,11 +107,15 @@ export function HubPage({ copy }: { copy: HubCopy }) {
             <div className="hub-group" key={group.heading ?? i}>
               {group.eyebrow ? <p className="hub-eyebrow hub-eyebrow--light">{group.eyebrow}</p> : null}
               {group.heading ? <h2>{group.heading}</h2> : null}
-              <ul className="hub-grid">
-                {group.cards.map((card) => (
-                  <Card card={card} key={card.title} />
-                ))}
-              </ul>
+              {group.articles ? (
+                <ArticleCards cards={group.articles} />
+              ) : (
+                <ul className="hub-grid">
+                  {(group.cards ?? []).map((card) => (
+                    <Card card={card} key={card.title} />
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>
