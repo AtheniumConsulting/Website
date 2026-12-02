@@ -57,7 +57,7 @@ The accessibility and security sign-off belongs to the team. Claude prepares the
 
 Secrets live only in the Vercel project settings and the Sanity management console. They never enter the repository, a prompt or an issue. The team decides who holds each secret. A new secret needs the owner's approval first.
 
-Expected secrets: the Sanity read token if the dataset is private, and the form mailbox credentials once decision T017 names the mailbox.
+Expected secrets: the Sanity read token if the dataset is private, and the form mailbox credentials once decision T017 names the mailbox. The enquiry form reads five settings from the Vercel project settings: `ENQUIRY_TENANT_ID`, `ENQUIRY_CLIENT_ID`, `ENQUIRY_CLIENT_SECRET`, `ENQUIRY_MAILBOX` and `ENQUIRY_TO`. They are described in `web/src/lib/enquiry-delivery.ts`. Until they are set, the form shows an error and sends nothing.
 
 ## Release to production
 
