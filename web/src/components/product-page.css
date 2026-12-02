@@ -54,7 +54,7 @@
 
 .pp-h1 {
   margin-bottom: 16px;
-  font-size: var(--h1);
+  font-size: var(--h1-split);
   font-weight: 900;
   line-height: var(--hlh);
   text-wrap: wrap;

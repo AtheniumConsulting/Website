@@ -3,7 +3,7 @@
    so the header sits at the top and the hero top padding is 24px smaller. */
 :root{--gold:#FBA91A;--dark:#2D363F;--black:#0F1419;--grey:#505B60;--off:#F9F9F9;--white:#FFFFFF;--orange:#EF5828;
 --hair:rgba(45,54,63,.12);--hair-d:rgba(255,255,255,.14);--gut:24px;
---h1:clamp(40px,7vw,72px);--h2:clamp(32px,4.5vw,48px);--hlh:1.08;--track:-.02em;--lede:20px;--ease:cubic-bezier(.22,.8,.24,1)}
+--h1:clamp(40px,7vw,72px);--h1-split:clamp(36px,4.5vw,56px);--h2:clamp(32px,4.5vw,48px);--hlh:1.08;--track:-.02em;--lede:20px;--ease:cubic-bezier(.22,.8,.24,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--font-lato),sans-serif;font-size:16px;line-height:1.6;color:var(--dark);background:var(--white);-webkit-font-smoothing:antialiased}
