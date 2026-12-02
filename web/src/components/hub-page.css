@@ -221,6 +221,54 @@ a.hub-card:hover {
   color: var(--grey);
 }
 
+/* Industries variant (issue #82). Optional, used only when a page asks for it. */
+.hub-band--off {
+  background: var(--off);
+}
+.hub-note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--dark);
+  text-decoration: underline;
+}
+.hub-note a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Read more toggle (issue #82). Native details element, so it works without script. */
+.hub-more {
+  margin-top: 4px;
+}
+.hub-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  text-decoration: underline;
+  list-style: none;
+}
+.hub-more summary::-webkit-details-marker {
+  display: none;
+}
+.hub-more summary::after {
+  content: "+";
+  text-decoration: none;
+  font-weight: 400;
+}
+.hub-more[open] summary::after {
+  content: "\2212";
+}
+.hub-more summary:focus-visible {
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+
 /* Closing call to action */
 .hub-cta {
   padding: 72px 0;
