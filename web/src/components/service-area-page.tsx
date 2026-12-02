@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { stagger } from "@/lib/reveal";
-import { RevealEffects } from "./page-effects";
+import { PageEffects, RevealEffects } from "./page-effects";
 import "./hub-page.css";
 import "./service-area-page.css";
 
@@ -20,6 +20,10 @@ export type ServiceAreaCopy = {
   headline: string;
   supportingLine: string;
   button: string;
+  // The hero diagram, a Lottie file in public/lottie. Without it the hero shows text only.
+  // heroAlt describes the diagram for a screen reader and comes from the page copy.
+  heroLottie?: string;
+  heroAlt?: string;
   // The challenge, and our approach when the owner decides to show it
   challenge: { heading: string; paragraphs: string[] };
   approach?: { heading: string; paragraphs: string[] };
@@ -102,26 +106,33 @@ export function ServiceAreaPage({ copy }: { copy: ServiceAreaCopy }) {
   return (
     <main id="main" className="hub-page sa-page">
       <section className="hub-dark hub-hero">
-        <div className="hub-wrap">
-          <nav className="hub-crumb" aria-label="Breadcrumb">
-            <span>
-              <Link href="/">Home</Link>
-              <span aria-hidden="true"> / </span>
-            </span>
-            <span>
-              <Link href="/solutions">Solutions</Link>
-              <span aria-hidden="true"> / </span>
-            </span>
-            <span aria-current="page">{copy.title}</span>
-          </nav>
-          <p className="hub-eyebrow hub-eyebrow--dark">Solutions</p>
-          <h1>{copy.headline}</h1>
-          <p className="hub-lede">{copy.supportingLine}</p>
-          <p className="sa-heroaction">
-            <a className="hub-btn" href="#contact">
-              {copy.button}
-            </a>
-          </p>
+        <div className={copy.heroLottie ? "hub-wrap sa-herosplit" : "hub-wrap"}>
+          <div>
+            <nav className="hub-crumb" aria-label="Breadcrumb">
+              <span>
+                <Link href="/">Home</Link>
+                <span aria-hidden="true"> / </span>
+              </span>
+              <span>
+                <Link href="/solutions">Solutions</Link>
+                <span aria-hidden="true"> / </span>
+              </span>
+              <span aria-current="page">{copy.title}</span>
+            </nav>
+            <p className="hub-eyebrow hub-eyebrow--dark">Solutions</p>
+            <h1>{copy.headline}</h1>
+            <p className="hub-lede">{copy.supportingLine}</p>
+            <p className="sa-heroaction">
+              <a className="hub-btn" href="#contact">
+                {copy.button}
+              </a>
+            </p>
+          </div>
+          {copy.heroLottie ? (
+            <div className="sa-heroart" role="img" aria-label={copy.heroAlt}>
+              <span className="lot sa-herolot" data-lot={copy.heroLottie} aria-hidden="true"></span>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -205,7 +216,7 @@ export function ServiceAreaPage({ copy }: { copy: ServiceAreaCopy }) {
           </p>
         </div>
       </section>
-      <RevealEffects />
+      {copy.heroLottie ? <PageEffects /> : <RevealEffects />}
     </main>
   );
 }
