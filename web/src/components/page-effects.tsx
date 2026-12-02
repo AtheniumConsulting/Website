@@ -452,13 +452,6 @@ export function HeaderEffects() {
   return null;
 }
 
-// The scroll reveal on its own, for pages that have no canvas or Lottie layers and need not download them.
-export function RevealEffects() {
-  useEffect(() => setupReveal(), []);
-
-  return null;
-}
-
 export function PageEffects() {
   useEffect(() => {
     const cleanups: Cleanup[] = [setupReveal(), setupHeroPointer()];

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { stagger } from "@/lib/reveal";
 import { PageEffects } from "./page-effects";
@@ -235,18 +234,10 @@ function Icon({ name, seal }: { name: IconKey; seal?: boolean }) {
 export function ProductPage({ copy }: { copy: ProductCopy }) {
   return (
     <main id="main" className="pp-page">
-      <section className="pp-band pp-hero pp-dark dk">
+      <section className="pp-band pp-hero pp-hero--net pp-dark dk">
+        <canvas className="net" aria-hidden="true"></canvas>
         <div className="pp-wrap pp-split">
           <div>
-            <nav aria-label="Breadcrumb">
-              <p className="pp-crumb">
-                <Link href="/">Home</Link>
-                <span aria-hidden="true">/</span>
-                <Link href="/products">Products</Link>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">{copy.title}</span>
-              </p>
-            </nav>
             <p className="pp-eyebrow">{copy.productName}</p>
             <h1 className="pp-h1">{copy.headline}</h1>
             <p className="pp-lede">{copy.pitch}</p>

@@ -5,9 +5,8 @@
   Every class carries the hub- prefix so nothing clashes with site.css.
   Colours come from the brand tokens that site.css declares on :root. No colour is hard coded here.
 
-  Two preview values are kept compliant on purpose:
-  1. The status pill is 12px, not the preview's 11px, because no text may fall below 12px.
-  2. The breadcrumb link is 44px high and wide, not the preview's 24px, because tap targets must be at least 44px.
+  One preview value is kept compliant on purpose:
+  The status pill is 12px, not the preview's 11px, because no text may fall below 12px.
 */
 
 .hub-page {
@@ -28,7 +27,6 @@
 .hub-page h1,
 .hub-page h2,
 .hub-page h3 {
-  letter-spacing: normal;
   text-wrap: wrap;
 }
 
@@ -37,7 +35,7 @@
 }
 
 .hub-dark {
-  background: var(--dark);
+  background: var(--black);
   color: var(--white);
 }
 .hub-dark :focus-visible {
@@ -61,39 +59,18 @@
   color: var(--dark);
 }
 
-/* Hero. The top padding adds the 64px of the fixed shared header to the preview's 88px, less 10px because the 44px crumb is taller than the preview's 24px. */
+/* Hero. The top padding is the 64px of the fixed shared header plus 64px of space. */
 .hub-hero {
-  padding: 142px 0 88px;
-}
-.hub-crumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  font-size: 13px;
-  margin-bottom: 14px;
-  color: color-mix(in srgb, var(--white) 70%, transparent);
-}
-.hub-crumb a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  color: color-mix(in srgb, var(--white) 85%, transparent);
-  text-decoration: underline;
-}
-.hub-crumb > span {
-  display: inline-flex;
-  align-items: center;
-  white-space: pre;
+  padding: 128px 0 88px;
 }
 .hub-hero h1 {
-  font-size: 48px;
+  font-size: var(--h1);
   font-weight: 900;
-  line-height: 1.15;
+  line-height: var(--hlh);
   margin-bottom: 16px;
 }
 .hub-lede {
-  font-size: 18px;
+  font-size: var(--lede);
   font-weight: 300;
   max-width: 680px;
 }
@@ -144,9 +121,9 @@
   padding: 64px 0;
 }
 .hub-group h2 {
-  font-size: 32px;
+  font-size: var(--h2);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: var(--hlh);
   margin-bottom: 12px;
 }
 .hub-group + .hub-group {
@@ -315,9 +292,9 @@ a.hub-card:hover .hub-link > span,
   z-index: 1;
 }
 .hub-cta h2 {
-  font-size: 32px;
+  font-size: var(--h2);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: var(--hlh);
   margin-bottom: 12px;
 }
 .hub-cta p {
@@ -344,12 +321,6 @@ a.hub-card:hover .hub-link > span,
 @media (min-width: 901px) {
   .hub-grid {
     grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 900px) {
-  .hub-hero h1 {
-    font-size: 34px;
   }
 }
 

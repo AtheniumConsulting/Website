@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageEffects } from "@/components/page-effects";
 import "./state-pages.css";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export default function NotFound() {
   return (
     <main id="main">
       <section className="sp-hero">
+        <canvas className="net" aria-hidden="true"></canvas>
         <div className="sp-inner">
           <p className="sp-eyebrow">Error 404</p>
           <h1 className="sp-title">This page could not be found.</h1>
@@ -24,6 +26,7 @@ export default function NotFound() {
           </div>
         </div>
       </section>
+      <PageEffects />
     </main>
   );
 }

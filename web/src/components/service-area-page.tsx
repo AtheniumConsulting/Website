@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { stagger } from "@/lib/reveal";
-import { PageEffects, RevealEffects } from "./page-effects";
+import { PageEffects } from "./page-effects";
 import "./hub-page.css";
 import "./service-area-page.css";
 
@@ -14,7 +14,7 @@ import "./service-area-page.css";
 export type EvidenceTag = "Delivered" | "Projected" | "Roadmap";
 
 export type ServiceAreaCopy = {
-  // Page title, shown last in the breadcrumb
+  // Page title
   title: string;
   // Hero
   headline: string;
@@ -105,20 +105,10 @@ export function ServiceAreaPage({ copy }: { copy: ServiceAreaCopy }) {
 
   return (
     <main id="main" className="hub-page sa-page">
-      <section className="hub-dark hub-hero">
+      <section className="hub-dark hub-hero hub-hero--net">
+        <canvas className="net" aria-hidden="true"></canvas>
         <div className={copy.heroLottie ? "hub-wrap sa-herosplit" : "hub-wrap"}>
           <div>
-            <nav className="hub-crumb" aria-label="Breadcrumb">
-              <span>
-                <Link href="/">Home</Link>
-                <span aria-hidden="true"> / </span>
-              </span>
-              <span>
-                <Link href="/solutions">Solutions</Link>
-                <span aria-hidden="true"> / </span>
-              </span>
-              <span aria-current="page">{copy.title}</span>
-            </nav>
             <p className="hub-eyebrow hub-eyebrow--dark">Solutions</p>
             <h1>{copy.headline}</h1>
             <p className="hub-lede">{copy.supportingLine}</p>
@@ -216,7 +206,7 @@ export function ServiceAreaPage({ copy }: { copy: ServiceAreaCopy }) {
           </p>
         </div>
       </section>
-      {copy.heroLottie ? <PageEffects /> : <RevealEffects />}
+      <PageEffects />
     </main>
   );
 }

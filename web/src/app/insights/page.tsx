@@ -19,8 +19,6 @@ export const metadata: Metadata = {
   description: "Articles on SAP BTP, clean core and governed AI from the Athenium team.",
 };
 
-const crumbs = [{ label: "Home", href: "/" }];
-
 function formatDate(value: string) {
   return new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
@@ -39,8 +37,6 @@ async function getArticleCards(): Promise<ArticleCardProps[]> {
 }
 
 const copy: HubCopy = {
-  crumbs,
-  current: "Insights",
   eyebrow: "Insights",
   headline: "Insights from the people who build and run SAP.",
   introduction:

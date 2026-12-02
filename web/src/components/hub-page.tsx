@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { stagger } from "@/lib/reveal";
 import { ArticleCards, type ArticleCardProps } from "./article-cards";
-import { PageEffects, RevealEffects } from "./page-effects";
+import { PageEffects } from "./page-effects";
 import "./hub-page.css";
 
 /*
@@ -45,8 +45,6 @@ export type HubHeroLink = {
 };
 
 export type HubCopy = {
-  crumbs: { label: string; href: string }[];
-  current: string;
   eyebrow: string;
   headline: string;
   introduction: string;
@@ -55,8 +53,6 @@ export type HubCopy = {
   cta: { line: string; button: string; href: string };
   // Industries variant (issue #82). "off" gives the card band the off white background.
   bandTone?: "off";
-  // A quiet network canvas behind the hero, as on Home. Used by the Solutions overview.
-  heroNetwork?: boolean;
   // A flat Lottie illustration beside the hero text (Industries, issue #82). The name is the file in web/public/lottie.
   // The alt text is read aloud, and the illustration is hidden from screen readers.
   heroLottie?: string;
@@ -101,15 +97,6 @@ function Card({ card, index }: { card: HubCard; index: number }) {
 export function HubPage({ copy }: { copy: HubCopy }) {
   const heroText = (
     <>
-      <nav className="hub-crumb" aria-label="Breadcrumb">
-        {copy.crumbs.map((c) => (
-          <span key={c.href}>
-            <Link href={c.href}>{c.label}</Link>
-            <span aria-hidden="true"> / </span>
-          </span>
-        ))}
-        <span aria-current="page">{copy.current}</span>
-      </nav>
       <p className="hub-eyebrow hub-eyebrow--dark">{copy.eyebrow}</p>
       <h1>{copy.headline}</h1>
       <p className="hub-lede">{copy.introduction}</p>
@@ -127,8 +114,8 @@ export function HubPage({ copy }: { copy: HubCopy }) {
 
   return (
     <main id="main" className="hub-page">
-      <section className={copy.heroNetwork ? "hub-dark hub-hero hub-hero--net" : "hub-dark hub-hero"}>
-        {copy.heroNetwork ? <canvas className="net" aria-hidden="true"></canvas> : null}
+      <section className="hub-dark hub-hero hub-hero--net">
+        <canvas className="net" aria-hidden="true"></canvas>
         {copy.heroLottie ? (
           <div className="hub-wrap hub-split">
             <div>{heroText}</div>
@@ -174,7 +161,7 @@ export function HubPage({ copy }: { copy: HubCopy }) {
           </p>
         </div>
       </section>
-      {copy.heroNetwork || copy.heroLottie ? <PageEffects /> : <RevealEffects />}
+      <PageEffects />
     </main>
   );
 }

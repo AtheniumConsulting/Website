@@ -17,8 +17,6 @@ export const metadata: Metadata = {
 };
 
 const copy: HubCopy = {
-  crumbs: [{ label: "Home", href: "/" }],
-  current: "Solutions",
   eyebrow: "Solutions",
   headline: "Move, extend and run SAP on a clean core",
   introduction:
@@ -57,7 +55,6 @@ const copy: HubCopy = {
     button: "Talk to us",
     href: "#contact",
   },
-  heroNetwork: true,
 };
 
 export default function SolutionsPage() {
