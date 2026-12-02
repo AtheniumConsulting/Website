@@ -1,5 +1,6 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { PageEffects } from "./page-effects";
 import "./product-page.css";
 
 // The full product page (page type 3). A product page supplies only its copy.
@@ -201,6 +202,9 @@ const icons: Record<IconKey, ReactNode> = {
   ),
 };
 
+// Staggers the scroll reveal across a row of cards. The reveal itself lives in page-effects.tsx.
+const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
+
 function Icon({ name }: { name: IconKey }) {
   return (
     <span className="pp-icon" aria-hidden="true">
@@ -253,8 +257,8 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
           <p className="pp-eyebrow">What it does</p>
           <h2 className="pp-h2">{copy.features.heading}</h2>
           <div className="pp-grid pp-g3">
-            {copy.features.items.map((f) => (
-              <div className="pp-card" key={f.title}>
+            {copy.features.items.map((f, i) => (
+              <div className="pp-card" key={f.title} data-reveal style={stagger(i)}>
                 <Icon name={f.icon} />
                 <h3 className="pp-h3">{f.title}</h3>
                 <p>{f.description}</p>
@@ -265,8 +269,8 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
             <div className="pp-dev">
               <h3 className="pp-h3">{copy.features.inDevelopment.heading}</h3>
               <div className="pp-grid pp-g3">
-                {copy.features.inDevelopment.items.map((f) => (
-                  <div className="pp-card" key={f.title}>
+                {copy.features.inDevelopment.items.map((f, i) => (
+                  <div className="pp-card" key={f.title} data-reveal style={stagger(i)}>
                     <Icon name={f.icon} />
                     <h4 className="pp-h3">{f.title}</h4>
                     <p>{f.description}</p>
@@ -293,8 +297,8 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
         <div className="pp-wrap">
           <h2 className="pp-eyebrow">Who it is for</h2>
           <div className="pp-grid pp-tight pp-g4">
-            {copy.readers.map((r) => (
-              <div className="pp-card" key={r.reader}>
+            {copy.readers.map((r, i) => (
+              <div className="pp-card" key={r.reader} data-reveal style={stagger(i)}>
                 <h3 className="pp-h3">{r.reader}</h3>
                 <p>{r.benefit}</p>
               </div>
@@ -309,8 +313,8 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
             <p className="pp-eyebrow">Proof</p>
             <h2 className="pp-h2">{copy.proof.heading}</h2>
             <div className={copy.proof.items.length === 1 ? "pp-grid pp-one" : "pp-grid pp-g2"}>
-              {copy.proof.items.map((item) => (
-                <div className="pp-item" key={item.text}>
+              {copy.proof.items.map((item, i) => (
+                <div className="pp-item" key={item.text} data-reveal style={stagger(i)}>
                   <p>{item.text}</p>
                   {item.tag ? <span className={`pp-tag pp-tag-${item.tag.toLowerCase()}`}>{item.tag}</span> : null}
                 </div>
@@ -324,10 +328,14 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
         <div className="pp-wrap">
           <h2 className="pp-h2">{copy.closing.line}</h2>
           <p className="pp-ctabtn">
-            <a className="pp-btn" href="#contact">{copy.closing.button}</a>
+            <span className="pp-ctawrap">
+              <span className="lot lot-ripple" data-lot="ripple" aria-hidden="true"></span>
+              <a className="pp-btn" href="#contact">{copy.closing.button}</a>
+            </span>
           </p>
         </div>
       </section>
+      <PageEffects />
     </main>
   );
 }

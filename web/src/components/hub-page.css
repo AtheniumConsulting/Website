@@ -117,6 +117,18 @@
 .hub-herolink a:hover {
   text-decoration: underline;
 }
+/* Hero entrance. The heading, the lede and the link rise in once. Reduced motion removes the animation. */
+.hub-hero h1,
+.hub-hero .hub-lede,
+.hub-hero .hub-herolink {
+  animation: rise 0.7s var(--ease) both;
+}
+.hub-hero .hub-lede {
+  animation-delay: 0.1s;
+}
+.hub-hero .hub-herolink {
+  animation-delay: 0.2s;
+}
 /* Visually hidden, still read aloud */
 .hub-sr {
   position: absolute;

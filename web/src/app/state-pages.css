@@ -101,3 +101,20 @@
     transition: none;
   }
 }
+
+/* Entrance. Each part rises in once, in turn. Reduced motion removes the animation. */
+.sp-eyebrow,
+.sp-title,
+.sp-lede,
+.sp-actions {
+  animation: rise 0.7s var(--ease) both;
+}
+.sp-title {
+  animation-delay: 0.08s;
+}
+.sp-lede {
+  animation-delay: 0.16s;
+}
+.sp-actions {
+  animation-delay: 0.24s;
+}
