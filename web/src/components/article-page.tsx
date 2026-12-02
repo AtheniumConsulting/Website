@@ -40,6 +40,22 @@ const formatDate = (iso: string) =>
     timeZone: "UTC",
   });
 
+// One shared, decorative network motif for every article header. Flat, no text, no per-article art.
+function HeaderMotif() {
+  const nodes: [number, number][] = [[40, 60], [150, 130], [270, 50], [330, 190], [450, 110], [560, 220], [620, 70], [740, 150], [830, 40]];
+  const links: [number, number][] = [[0, 1], [1, 2], [1, 3], [2, 4], [3, 4], [4, 5], [4, 6], [6, 7], [5, 7], [7, 8]];
+  return (
+    <svg className="ar-motif" viewBox="0 0 880 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+      {links.map(([a, b]) => (
+        <line key={`${a}-${b}`} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} />
+      ))}
+      {nodes.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 5 : 3} />
+      ))}
+    </svg>
+  );
+}
+
 export function ArticleView({ article }: { article: Article }) {
   const { headerImage, sections, keyPoint } = article;
   // The key point sits after the second section, as the wireframe shows, or at the end of a shorter article.
@@ -50,6 +66,7 @@ export function ArticleView({ article }: { article: Article }) {
   return (
     <main id="main" className="ar-page">
       <section className="ar-hero">
+        <HeaderMotif />
         <div className="ar-wrap ar-narrow">
           <nav className="ar-crumb" aria-label="Breadcrumb">
             <span>
