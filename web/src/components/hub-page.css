@@ -349,6 +349,9 @@ a.hub-card:hover .hub-link > span,
 
 /* A flat illustration beside the hero text (Industries). It is drawn at 560 by 300 and scales with its column.
    Below 901px it sits under the text. The art is decoration, drawn in white and gold for the dark hero. */
+.hub-hero .hub-split h1 {
+  font-size: var(--h1-split);
+}
 .hub-split {
   display: grid;
   grid-template-columns: 1fr;

@@ -64,6 +64,9 @@
 
 /* The hero diagram. It is drawn at 560 by 300 for the dark band and scales with its column.
    On a small screen it sits under the text. On a wide one it sits beside it. */
+.hub-hero .sa-herosplit h1 {
+  font-size: var(--h1-split);
+}
 .sa-herosplit {
   display: grid;
   grid-template-columns: 1fr;
