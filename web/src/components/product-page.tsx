@@ -217,18 +217,21 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
       <section className="pp-band pp-hero pp-dark dk">
         <div className="pp-wrap pp-split">
           <div>
-            <p className="pp-crumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <Link href="/#products">Products</Link>
-              <span aria-hidden="true">/</span>
-              <span>{copy.title}</span>
-            </p>
+            <nav aria-label="Breadcrumb">
+              <p className="pp-crumb">
+                <Link href="/">Home</Link>
+                <span aria-hidden="true">/</span>
+                <Link href="/#products">Products</Link>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">{copy.title}</span>
+              </p>
+            </nav>
             <p className="pp-eyebrow">{copy.productName}</p>
             <h1 className="pp-h1">{copy.headline}</h1>
             <p className="pp-lede">{copy.pitch}</p>
             <a className="pp-btn" href="#contact">{copy.button}</a>
           </div>
+          {/* The dashed placeholder with visible alt text stays until the T047 illustration arrives. */}
           <div className="pp-placeholder" role="img" aria-label={copy.heroAlt}>
             <span aria-hidden="true">{copy.heroAlt}</span>
           </div>
@@ -265,7 +268,7 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
                 {copy.features.inDevelopment.items.map((f) => (
                   <div className="pp-card" key={f.title}>
                     <Icon name={f.icon} />
-                    <h3 className="pp-h3">{f.title}</h3>
+                    <h4 className="pp-h3">{f.title}</h4>
                     <p>{f.description}</p>
                     <span className="pp-tag pp-tag-roadmap">{f.label}</span>
                   </div>
@@ -286,9 +289,9 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
         </div>
       </section>
 
-      <section className="pp-band pp-off" aria-labelledby="readers-label">
+      <section className="pp-band pp-off">
         <div className="pp-wrap">
-          <p className="pp-eyebrow" id="readers-label">Who it is for</p>
+          <h2 className="pp-eyebrow">Who it is for</h2>
           <div className="pp-grid pp-tight pp-g4">
             {copy.readers.map((r) => (
               <div className="pp-card" key={r.reader}>
