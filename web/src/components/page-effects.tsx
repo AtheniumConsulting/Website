@@ -380,7 +380,8 @@ function setupStack(): Cleanup {
 }
 
 // Frame shown when the reader asks for reduced motion.
-const STILL_FRAME: Record<string, number> = { beam: 60, orbit: 150, seal: 120, track: 345, scan: 120, ripple: 60 };
+const STILL_FRAME: Record<string, number> = { beam: 60, orbit: 150, seal: 120, track: 345, scan: 120, ripple: 60,
+  "aop-hero": 285, "epod-hero": 310, "wsraas-hero": 262 };
 
 function setupLottie(): Cleanup {
   const rm = reduced();

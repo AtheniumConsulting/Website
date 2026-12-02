@@ -103,6 +103,7 @@ const copy: ProductCopy = {
     line: "See how AOP would assess your SAP core.",
     button: "Request an AOP briefing",
   },
+  heroLottie: "aop-hero",
   motion: { cleanCoreScan: true },
 };
 

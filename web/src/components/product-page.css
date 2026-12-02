@@ -124,8 +124,6 @@
 
 /* Hero image placeholder, with the alt text as its label */
 .pp-placeholder {
-  position: relative;
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -317,57 +315,19 @@ html[data-rv] .pp-card[data-reveal] {
   }
 }
 
+/* The hero illustration. It is drawn at 560 by 300 and scales with its column. */
+.pp-heroart {
+  width: 100%;
+  aspect-ratio: 560 / 300;
+  margin-bottom: 16px;
+}
+.pp-herolot {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* Motion from design Option 9. Each part is decoration, so it sits behind the text and carries no meaning of its own. */
-.pp-placeholder > span:not(.lot) {
-  position: relative;
-}
-.pp-sign {
-  position: absolute;
-  left: 50%;
-  bottom: 28px;
-  width: 200px;
-  margin-left: -100px;
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.7;
-}
-.pp-sign path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: pp-sign 2.6s var(--ease) 0.4s both;
-}
-@keyframes pp-sign {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.pp-flow {
-  position: absolute;
-  left: 50%;
-  bottom: 32px;
-  width: 200px;
-  height: 8px;
-  margin-left: -100px;
-  stroke: var(--gold);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 3 9;
-  opacity: 0.7;
-}
-.pp-flow line {
-  animation: pp-flow 1.8s linear infinite;
-}
-@keyframes pp-flow {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
 .pp-scanband {
   position: relative;
   isolation: isolate;

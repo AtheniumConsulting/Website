@@ -62,12 +62,14 @@ export type ProductCopy = {
   proof?: { heading: string; items: { text: string; tag?: EvidenceTag }[] };
   // Closing call to action
   closing: { line: string; button: string };
+  // The hero illustration, a Lottie file in public/lottie. Without it the hero shows the dashed placeholder.
+  // The approved alt text in heroAlt labels it either way.
+  heroLottie?: string;
   // Optional motion from design Option 9. Each part reuses a layer that Home already uses.
-  // hero: what moves inside the dashed box. cleanCoreScan: the scan line behind the clean core band.
+  // cleanCoreScan: the scan line behind the clean core band.
   // statusTrack: the progress track above the features. proofUnderline: a gold line that draws under each proof item.
   // A feature with seal set draws the seal once in place of its icon.
   motion?: {
-    hero?: "beam" | "signature" | "flow";
     cleanCoreScan?: boolean;
     statusTrack?: boolean;
     proofUnderline?: boolean;
@@ -250,24 +252,16 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
             <p className="pp-lede">{copy.pitch}</p>
             <a className="pp-btn" href="#contact">{copy.button}</a>
           </div>
-          {/* The dashed placeholder with visible alt text stays until the T047 illustration arrives. */}
-          <div className="pp-placeholder" role="img" aria-label={copy.heroAlt}>
-            {copy.motion?.hero === "beam" ? <span className="lot lot-beam" data-lot="beam" aria-hidden="true"></span> : null}
-            {copy.motion?.hero === "signature" ? (
-              <svg className="pp-sign" viewBox="0 0 200 60" aria-hidden="true">
-                <path
-                  pathLength={1}
-                  d="M10 42 C 20 8, 32 8, 29 38 S 42 52, 54 28 C 60 12, 66 30, 64 40 S 80 48, 92 30 S 106 18, 110 38 C 114 54, 128 46, 134 30 S 152 18, 162 34 L 190 30"
-                />
-              </svg>
-            ) : null}
-            {copy.motion?.hero === "flow" ? (
-              <svg className="pp-flow" viewBox="0 0 200 8" aria-hidden="true">
-                <line x1="4" y1="4" x2="196" y2="4" />
-              </svg>
-            ) : null}
-            <span aria-hidden="true">{copy.heroAlt}</span>
-          </div>
+          {copy.heroLottie ? (
+            <div className="pp-heroart" role="img" aria-label={copy.heroAlt}>
+              <span className="lot pp-herolot" data-lot={copy.heroLottie} aria-hidden="true"></span>
+            </div>
+          ) : (
+            // The dashed placeholder with visible alt text stays on a page until its illustration is ready.
+            <div className="pp-placeholder" role="img" aria-label={copy.heroAlt}>
+              <span aria-hidden="true">{copy.heroAlt}</span>
+            </div>
+          )}
         </div>
       </section>
 
