@@ -1,0 +1,111 @@
+import Link from "next/link";
+import "./hub-page.css";
+
+/*
+  Shared hub page layout (page structure type 5).
+  Built under issue #78 for the Products overview. The Insights hub (#83) reuses it by passing its own HubCopy.
+  A card with an href is a link. A card without one renders greyed out, with its status pill.
+*/
+
+export type HubCard = {
+  title: string;
+  subtitle?: string;
+  description: string;
+  href?: string;
+  linkLabel?: string;
+  status?: string;
+};
+
+export type HubCardGroup = {
+  eyebrow?: string;
+  heading?: string;
+  cards: HubCard[];
+};
+
+export type HubCopy = {
+  crumbs: { label: string; href: string }[];
+  current: string;
+  eyebrow: string;
+  headline: string;
+  introduction: string;
+  groups: HubCardGroup[];
+  cta: { line: string; button: string; href: string };
+};
+
+function Card({ card }: { card: HubCard }) {
+  const body = (
+    <>
+      <h3>{card.title}</h3>
+      {card.subtitle ? <p className="hub-sub">{card.subtitle}</p> : null}
+      <p className="hub-desc">{card.description}</p>
+      {card.href && card.linkLabel ? (
+        <span className="hub-link">
+          {card.linkLabel} <span aria-hidden="true">&rarr;</span>
+        </span>
+      ) : null}
+      {card.status ? <span className="hub-pill">{card.status}</span> : null}
+    </>
+  );
+
+  return (
+    <li>
+      {card.href ? (
+        <Link className="hub-card" href={card.href}>
+          {body}
+        </Link>
+      ) : (
+        <div className="hub-card hub-card--later">{body}</div>
+      )}
+    </li>
+  );
+}
+
+export function HubPage({ copy }: { copy: HubCopy }) {
+  return (
+    <main id="main" className="hub-page">
+      <section className="hub-dark hub-hero">
+        <div className="hub-wrap">
+          <nav className="hub-crumb" aria-label="Breadcrumb">
+            {copy.crumbs.map((c) => (
+              <span key={c.href}>
+                <Link href={c.href}>{c.label}</Link>
+                <span aria-hidden="true"> / </span>
+              </span>
+            ))}
+            <span aria-current="page">{copy.current}</span>
+          </nav>
+          <p className="hub-eyebrow hub-eyebrow--dark">{copy.eyebrow}</p>
+          <h1>{copy.headline}</h1>
+          <p className="hub-lede">{copy.introduction}</p>
+        </div>
+      </section>
+
+      <section className="hub-band">
+        <div className="hub-wrap">
+          {copy.groups.map((group, i) => (
+            <div className="hub-group" key={group.heading ?? i}>
+              {group.eyebrow ? <p className="hub-eyebrow hub-eyebrow--light">{group.eyebrow}</p> : null}
+              {group.heading ? <h2>{group.heading}</h2> : null}
+              <ul className="hub-grid">
+                {group.cards.map((card) => (
+                  <Card card={card} key={card.title} />
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="hub-dark hub-cta">
+        <div className="hub-wrap">
+          <h2>{copy.cta.line}</h2>
+          <p>
+            <a className="hub-btn" href={copy.cta.href}>
+              {copy.cta.button}
+            </a>
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}
