@@ -66,7 +66,7 @@ Lines run to 65 to 75 characters. Headings balance their line breaks.
 - Breakpoints at 640, 1024 and 1440 pixels. Option 9 switches layout at 1023 and 639 pixels.
 - Spacing uses 4, 8, 12, 16, 24, 32, 48 and 64 pixels. Bands are separated by 64 pixels (48 on mobile).
 - Radius is 4 pixels on buttons and inputs, 8 on cards and 16 on feature panels.
-- Cards carry a hairline border and no shadow.
+- Cards carry a hairline border and no shadow until hovered. A light shadow may appear on hover only. Source: Web Style Sheet v0.2.
 - Bands alternate between white, off white, and dark. At most one black band per page.
 
 ## Components

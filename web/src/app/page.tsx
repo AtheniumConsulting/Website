@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageEffects } from "@/components/page-effects";
 import { cv } from "@/lib/css-vars";
+import { LatestThinking } from "@/components/latest-thinking";
 
 export const metadata: Metadata = {
   title: "Athenium: SAP BTP, S/4HANA and managed SAP support",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 // Copy from ATH_WebPage_Home_v0_1.md (T103, Ready for review, v0.1 of 27 November 2026). Approval sits with Francois.
-// The latest insights are placeholders until the Insights blog feeds them (issues 83 and 84).
+// Latest thinking is pulled from Sanity and hidden until an article is approved (T113).
 export default function Home() {
   return (
     <>
@@ -139,25 +140,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section className="band bg-off" id="insights">
-          <div className="wrap">
-            <div className="sechead" data-reveal>
-              <h2>Latest thinking</h2>
-            </div>
-            <div className="ins">
-              <article data-reveal style={cv({ "--i": 0 })}>
-                <p className="meta">Insights</p>
-                <h3>Keeping the core clean: how SAP BTP protects your SAP ERP</h3>
-                <Link className="tlink" href="/insights"><span className="u">Read article</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></Link>
-              </article>
-              <article data-reveal style={cv({ "--i": 1 })}>
-                <p className="meta">Insights</p>
-                <h3>Joule and Claude are not competitors. The orchestration layer is the product.</h3>
-                <Link className="tlink" href="/insights"><span className="u">Read article</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></Link>
-              </article>
-            </div>
-          </div>
-        </section>
+        <LatestThinking />
         <section className="cta dk">
           <canvas className="net" aria-hidden="true"></canvas>
           <div className="wrap">

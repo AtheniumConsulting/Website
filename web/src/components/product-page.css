@@ -1,0 +1,298 @@
+/* Full product page (page type 3). The values follow the Web Pages preview, which is the build target.
+   Every class carries the pp- prefix, so none can clash with site.css.
+   Colours come from the brand tokens declared in site.css and globals.css.
+   Where a preview value fails a hard accessibility rule, this file keeps a compliant value and says so beside it. */
+
+/* The shared header is fixed and transparent until the Option 9 scroll script adds a background.
+   The product page does not load that script, so the header takes a solid background while a product page shows. */
+body:has(.pp-page) .site {
+  background: color-mix(in srgb, var(--black) 92%, transparent);
+}
+
+.pp-page {
+  display: block;
+}
+
+.pp-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.pp-narrow {
+  max-width: 760px;
+}
+
+.pp-band {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.pp-light {
+  background: var(--white);
+  color: var(--dark);
+}
+
+.pp-off {
+  background: var(--off);
+  color: var(--dark);
+}
+
+.pp-dark {
+  background: var(--dark);
+  color: var(--white);
+}
+
+/* Type */
+.pp-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--dark);
+}
+
+.pp-dark .pp-eyebrow {
+  color: var(--gold);
+}
+
+.pp-h1 {
+  margin-bottom: 16px;
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+
+.pp-h2 {
+  margin-bottom: 12px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+
+.pp-h3 {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+
+.pp-lede {
+  margin-bottom: 28px;
+  font-size: 18px;
+  font-weight: 300;
+}
+
+.pp-body {
+  margin-bottom: 12px;
+}
+
+/* Hero. The shared header is fixed and 64px tall, so the hero adds 64px to the preview's 88px top padding. */
+.pp-hero {
+  padding: 152px 0 88px;
+}
+
+.pp-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* The preview crumb links are 24px tall. This page keeps 44px, the tap target rule. The margin below keeps the preview spacing. */
+.pp-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 4px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--white) 70%, transparent);
+}
+
+.pp-crumb a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: color-mix(in srgb, var(--white) 85%, transparent);
+  text-decoration: underline;
+}
+
+/* Hero image placeholder, with the alt text as its label */
+.pp-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1.5px dashed color-mix(in srgb, var(--white) 35%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--dark) 3%, transparent);
+  color: color-mix(in srgb, var(--white) 70%, transparent);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Buttons. The preview hover is an orange fill with dark text, which measures 3.56 to 1 and fails the 4.5 to 1 text rule.
+   This page keeps the gold fill on hover and underlines the label instead. */
+.pp-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pp-btn:hover {
+  text-decoration: underline;
+}
+
+/* Grids. The preview stacks every grid below 901px wide. */
+.pp-grid {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.pp-tight {
+  margin-top: 16px;
+}
+
+.pp-g2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* One proof item sits in a 720px column, as in the AOP preview. Two items use the two-column grid above. */
+.pp-one {
+  grid-template-columns: 1fr;
+  max-width: 720px;
+}
+
+.pp-g3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pp-g4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Cards: gold top border, hairline edge and a soft shadow, as in the preview */
+.pp-card {
+  padding: 24px;
+  border: 1px solid var(--hair);
+  border-top: 3px solid var(--gold);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--dark);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--dark) 8%, transparent);
+}
+
+.pp-card p,
+.pp-item p {
+  margin-bottom: 12px;
+}
+
+/* Gold line icons on a pale gold tile. They are decorative and hidden from assistive technology. */
+.pp-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  color: var(--gold);
+}
+
+.pp-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Proof */
+.pp-item {
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--gold);
+}
+
+/* Evidence tags. The preview sets them at 11px, which is under the 12px rule, so this page uses 12px. */
+.pp-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  color: var(--dark);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pp-tag-delivered {
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+}
+
+.pp-tag-projected {
+  background: color-mix(in srgb, var(--grey) 12%, transparent);
+}
+
+.pp-tag-roadmap {
+  background: color-mix(in srgb, var(--orange) 12%, transparent);
+}
+
+/* Features in development sit under a hairline divider inside the "What it does" band, as in the preview. */
+.pp-dev {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+
+.pp-dev > .pp-h3 {
+  margin-bottom: 16px;
+}
+
+.pp-dev .pp-grid {
+  margin-top: 0;
+}
+
+/* Closing call to action */
+.pp-cta {
+  padding: 72px 0;
+  text-align: center;
+}
+
+.pp-ctabtn {
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 900px) {
+  .pp-split,
+  .pp-g2,
+  .pp-g3,
+  .pp-g4 {
+    grid-template-columns: 1fr;
+  }
+
+  .pp-h1 {
+    font-size: 34px;
+  }
+}
