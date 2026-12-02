@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeaderEffects } from "@/components/page-effects";
 
 export function SiteHeader() {
   return (
@@ -37,6 +38,7 @@ export function SiteHeader() {
           </div>
         </div>
       </header>
+      <HeaderEffects />
     </>
   );
 }

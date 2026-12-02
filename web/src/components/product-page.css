@@ -3,12 +3,6 @@
    Colours come from the brand tokens declared in site.css and globals.css.
    Where a preview value fails a hard accessibility rule, this file keeps a compliant value and says so beside it. */
 
-/* The shared header is fixed and transparent until the Option 9 scroll script adds a background.
-   The product page does not load that script, so the header takes a solid background while a product page shows. */
-body:has(.pp-page) .site {
-  background: color-mix(in srgb, var(--black) 92%, transparent);
-}
-
 .pp-page {
   display: block;
 }

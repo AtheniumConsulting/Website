@@ -416,9 +416,16 @@ function setupLottie(): Cleanup {
   };
 }
 
+// The shared header renders on every page, so it owns its menu and scroll behaviour.
+export function HeaderEffects() {
+  useEffect(() => setupHeader(), []);
+
+  return null;
+}
+
 export function PageEffects() {
   useEffect(() => {
-    const cleanups: Cleanup[] = [setupHeader(), setupReveal(), setupHeroPointer()];
+    const cleanups: Cleanup[] = [setupReveal(), setupHeroPointer()];
     document.querySelectorAll<HTMLCanvasElement>("canvas.net").forEach((cv, i) => {
       cleanups.push(setupNet(cv, 7 + i * 11));
     });
