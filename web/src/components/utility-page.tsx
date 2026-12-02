@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { stagger } from "@/lib/reveal";
-import { PageEffects, RevealEffects } from "./page-effects";
+import { PageEffects } from "./page-effects";
 import "./hub-page.css";
 import "./utility-page.css";
 
@@ -29,7 +29,7 @@ export type UtilitySection = {
 };
 
 export type UtilityCopy = {
-  // The page name appears in the breadcrumb and as the hero eyebrow.
+  // The page name appears as the hero eyebrow.
   pageName: string;
   headline: string;
   introduction?: string;
@@ -112,15 +112,9 @@ function Content({ item }: { item: Group }) {
 export function UtilityPage({ copy }: { copy: UtilityCopy }) {
   return (
     <main id="main" className="hub-page ut-page">
-      <section className="hub-dark hub-hero">
+      <section className="hub-dark hub-hero hub-hero--net">
+        <canvas className="net" aria-hidden="true"></canvas>
         <div className="hub-wrap">
-          <nav className="hub-crumb" aria-label="Breadcrumb">
-            <span>
-              <Link href="/">Home</Link>
-              <span aria-hidden="true"> / </span>
-            </span>
-            <span aria-current="page">{copy.pageName}</span>
-          </nav>
           <p className="hub-eyebrow hub-eyebrow--dark">{copy.pageName}</p>
           <h1>{copy.headline}</h1>
           {copy.introduction ? <p className="hub-lede">{copy.introduction}</p> : null}
@@ -160,7 +154,7 @@ export function UtilityPage({ copy }: { copy: UtilityCopy }) {
           </p>
         </div>
       </section>
-      {copy.closingRipple ? <PageEffects /> : <RevealEffects />}
+      <PageEffects />
     </main>
   );
 }

@@ -24,9 +24,9 @@
 
 /* Header */
 .ar-hero {
-  background: var(--dark);
+  background: var(--black);
   color: var(--white);
-  padding: 142px 0 64px;
+  padding: 128px 0 64px;
   position: relative;
   overflow: hidden;
   border-bottom: 2px solid var(--gold);
@@ -60,27 +60,6 @@
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
-.ar-crumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  font-size: 13px;
-  margin-bottom: 14px;
-  color: color-mix(in srgb, var(--white) 70%, transparent);
-}
-.ar-crumb a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  color: color-mix(in srgb, var(--white) 85%, transparent);
-  text-decoration: underline;
-}
-.ar-crumb > span {
-  display: inline-flex;
-  align-items: center;
-  white-space: pre;
-}
 .ar-eyebrow {
   display: block;
   font-size: 12px;
@@ -91,15 +70,14 @@
   margin-bottom: 12px;
 }
 .ar-hero h1 {
-  font-size: 44px;
+  font-size: var(--h1);
   font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: normal;
+  line-height: var(--hlh);
   text-wrap: balance;
   margin-bottom: 16px;
 }
 .ar-lede {
-  font-size: 18px;
+  font-size: var(--lede);
   font-weight: 300;
 }
 .ar-page .ar-meta {
@@ -125,7 +103,6 @@
   font-size: 28px;
   font-weight: 700;
   line-height: 1.25;
-  letter-spacing: normal;
   margin: 40px 0 12px;
 }
 .ar-body .ar-narrow > div:first-child h2 {
@@ -238,16 +215,15 @@
 
 /* Closing call to action */
 .ar-cta {
-  background: var(--dark);
+  background: var(--black);
   color: var(--white);
   text-align: center;
   padding: 72px 0;
 }
 .ar-cta h2 {
-  font-size: 32px;
+  font-size: var(--h2);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: normal;
+  line-height: var(--hlh);
   margin: 0 auto 24px;
   max-width: 760px;
 }
@@ -271,16 +247,12 @@
 
 @media (max-width: 639px) {
   .ar-hero {
-    padding: 112px 0 48px;
-  }
-  .ar-hero h1 {
-    font-size: 32px;
+    padding: 96px 0 48px;
   }
   .ar-body {
     padding: 48px 0;
   }
-  .ar-body h2,
-  .ar-cta h2 {
+  .ar-body h2 {
     font-size: 24px;
   }
   .ar-body .ar-quote p {

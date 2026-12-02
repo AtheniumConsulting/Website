@@ -68,17 +68,6 @@ export function ArticleView({ article }: { article: Article }) {
       <section className="ar-hero">
         <HeaderMotif />
         <div className="ar-wrap ar-narrow">
-          <nav className="ar-crumb" aria-label="Breadcrumb">
-            <span>
-              <Link href="/">Home</Link>
-              <span aria-hidden="true"> / </span>
-            </span>
-            <span>
-              <Link href="/insights">Insights</Link>
-              <span aria-hidden="true"> / </span>
-            </span>
-            <span aria-current="page">{article.title}</span>
-          </nav>
           <p className="ar-eyebrow">{eyebrow}</p>
           <h1>{article.title}</h1>
           <p className="ar-lede">{article.standfirst}</p>

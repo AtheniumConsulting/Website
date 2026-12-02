@@ -14,6 +14,7 @@ export default function ThankYou() {
   return (
     <main id="main">
       <section className="sp-hero">
+        <canvas className="net" aria-hidden="true"></canvas>
         <div className="sp-inner">
           <span className="lot sp-seal" data-lot="seal" data-lot-loop="false" aria-hidden="true"></span>
           <p className="sp-eyebrow">Message received</p>

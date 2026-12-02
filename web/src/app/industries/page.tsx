@@ -24,8 +24,6 @@ const lead = (text: string) => text.slice(0, text.indexOf(". ") + 1);
 const rest = (text: string) => text.slice(text.indexOf(". ") + 2);
 
 const copy: HubCopy = {
-  crumbs: [{ label: "Home", href: "/" }],
-  current: "Industries",
   eyebrow: "Industries",
   headline: "SAP expertise for oil and gas, mining and FMCG",
   introduction:

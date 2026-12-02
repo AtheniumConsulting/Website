@@ -16,8 +16,6 @@ export const metadata: Metadata = {
 };
 
 const copy: HubCopy = {
-  crumbs: [{ label: "Home", href: "/" }],
-  current: "Products",
   eyebrow: "Products",
   headline: "Products built by Athenium, beside SAP.",
   introduction:
