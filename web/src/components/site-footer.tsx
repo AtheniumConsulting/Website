@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export function SiteFooter() {
   return (
@@ -13,13 +14,13 @@ export function SiteFooter() {
             <h3 className="fh">Solutions</h3>
             <ul>
               <li>
-                <a href="#">Move to S/4HANA</a>
+                <Link href="/move-to-s4hana">Move to S/4HANA</Link>
               </li>
               <li>
-                <a href="#">Extend and Innovate</a>
+                <Link href="/extend-and-innovate">Extend and Innovate</Link>
               </li>
               <li>
-                <a href="#">Run and Support</a>
+                <Link href="/run-and-support">Run and Support</Link>
               </li>
             </ul>
           </div>
@@ -27,13 +28,16 @@ export function SiteFooter() {
             <h3 className="fh">Company</h3>
             <ul>
               <li>
-                <a href="#">About</a>
+                <Link href="/about">About</Link>
+              </li>
+              <li>
+                <Link href="/industries">Industries</Link>
               </li>
               <li>
                 <a href="#">Credentials</a>
               </li>
               <li>
-                <a href="#">Insights</a>
+                <Link href="/insights">Insights</Link>
               </li>
               <li>
                 <a href="#">Careers</a>
