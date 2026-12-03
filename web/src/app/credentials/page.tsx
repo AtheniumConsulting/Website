@@ -42,6 +42,7 @@ const copy: UtilityCopy = {
         {
           type: "list",
           items: [
+            { lead: "SAP", text: "An SAP partner, through SAP PartnerEdge, for consulting services." },
             {
               lead: "Microsoft",
               text: "A member of the Microsoft AI Cloud Partner Program, and a Microsoft Cloud Solution Provider.",
