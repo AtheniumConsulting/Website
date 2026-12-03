@@ -104,5 +104,5 @@ A problem with one page does not need an undo. Fix or unpublish that page.
 
 1. The Vercel Pro plan cost needs Claire Kleyn. The plan must be in place before the domain is added for launch.
 2. The old time-to-live value is not recorded yet. It sets how early Step 3 must happen.
-3. The two PDF addresses (Redirect Map rows 28 and 29) still need a new home. Until then the old upload addresses break when WordPress goes offline.
-4. Whether the site uses trailing slashes is undecided, and it changes how many hops an old address takes.
+3. The two PDF addresses (Redirect Map rows 28 and 29) will live in `web/public`, with the old upload addresses redirected to them (decided 3 December 2026). The final PDF files are still needed from Johan van Zyl or Francois. Until they are in place the old upload addresses break when WordPress goes offline.
+4. The site uses addresses without a trailing slash (decided 3 December 2026). An old address that ends in a slash takes two hops, a 308 to the slash-less address and then the 301 to the new page. This is accepted.
