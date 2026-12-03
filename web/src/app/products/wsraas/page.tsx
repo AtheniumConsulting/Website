@@ -91,11 +91,13 @@ const copy: ProductCopy = {
     },
   ],
   // The copy file marks the evidence tags (Delivered, Delivered) as editor only, so none show on the page.
+  // The site counts (253 point of sale sites and 27 DOMS sites) are shown on the owner's instruction of 3 December 2026. The client has not yet
+  // agreed (T014). Francois decides whether they stay or come off before the release. Remove them from the first item if they come off.
   proof: {
     heading: "Live today, built to enterprise standards",
     items: [
       {
-        text: "Live in production with a major downstream fuel retailer, reconciling real forecourt data.",
+        text: "Live in production with a major downstream fuel retailer, across 253 forecourt point of sale sites and 27 DOMS sites, reconciling real forecourt data.",
       },
       {
         text: "A documented enterprise architecture: role-based access, encryption in transit and at rest, full audit logging, and separate development, test and production environments.",
