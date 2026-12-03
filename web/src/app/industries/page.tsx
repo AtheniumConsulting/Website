@@ -55,10 +55,10 @@ const copy: HubCopy = {
           title: "Mining",
           plain: true,
           description: lead(
-            "Mining operations depend on assets, fuel and spares, and on SAP to account for them. We bring the same SAP and SAP BTP skills to the industry. Our Field Asset Management product tracks assets with location, QR codes and signatures, under role-based access, with a connector to SAP Plant Maintenance. Its first release is live.",
+            "Mining operations depend on assets, fuel and spares, and on SAP to account for them. We bring the same SAP and SAP BTP skills to the industry. We delivered a mobile tracking application for a major copper miner, and have since rolled it out to several other countries. Our Field Asset Management product tracks assets with location, QR codes and signatures, under role-based access, with a connector to SAP Plant Maintenance. Its first release is live.",
           ),
           more: rest(
-            "Mining operations depend on assets, fuel and spares, and on SAP to account for them. We bring the same SAP and SAP BTP skills to the industry. Our Field Asset Management product tracks assets with location, QR codes and signatures, under role-based access, with a connector to SAP Plant Maintenance. Its first release is live.",
+            "Mining operations depend on assets, fuel and spares, and on SAP to account for them. We bring the same SAP and SAP BTP skills to the industry. We delivered a mobile tracking application for a major copper miner, and have since rolled it out to several other countries. Our Field Asset Management product tracks assets with location, QR codes and signatures, under role-based access, with a connector to SAP Plant Maintenance. Its first release is live.",
           ),
         },
         {
