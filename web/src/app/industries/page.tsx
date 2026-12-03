@@ -65,10 +65,10 @@ const copy: HubCopy = {
           title: "FMCG",
           plain: true,
           description: lead(
-            "Our team has worked in FMCG supply chain since 2006, where delivery to the shelf depends on SAP and the systems around it. Our Consumer and Retailer Survey platform is live, with offline mobile capture. For packed goods delivery, we have built an electronic proof of delivery variant that is ready to demonstrate.",
+            "Our team has worked in FMCG supply chain since 2006, where delivery to the shelf depends on SAP and the systems around it. For packed goods delivery, an electronic proof of delivery variant is in development.",
           ),
           more: rest(
-            "Our team has worked in FMCG supply chain since 2006, where delivery to the shelf depends on SAP and the systems around it. Our Consumer and Retailer Survey platform is live, with offline mobile capture. For packed goods delivery, we have built an electronic proof of delivery variant that is ready to demonstrate.",
+            "Our team has worked in FMCG supply chain since 2006, where delivery to the shelf depends on SAP and the systems around it. For packed goods delivery, an electronic proof of delivery variant is in development.",
           ),
           note: (
             <>
