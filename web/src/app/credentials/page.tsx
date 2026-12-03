@@ -3,11 +3,12 @@ import { UtilityPage, type UtilityCopy } from "@/components/utility-page";
 
 // Issue 92. Copy from Web Pages / ATH_WebPage_Credentials_v0_1.md (T111), as written.
 // The page fields, the writing guide checklist and the notes for review are not shown on the page.
-// The route is /credentials, as the copy file and the link on the About page have it. The issue says /about/credentials, so the team should confirm.
+// The route is /credentials, as the copy file and the link on the About page have it. The owner confirmed it on 3 December 2026.
 // The section labels above each heading (Recognition, Partnerships, Accreditation) are the copy file's own section names, used as labels
-// in the same way as on the About page. The copy file has no labels. They need approval.
+// in the same way as on the About page. The owner approved them on 3 December 2026.
 // The partnership cards leave out the partner logos. The copy notes say to add a logo only once its partner's logo rules are checked (note 5).
-// Every credential is still to be confirmed with Francois, as that file's notes say. The SAP partnership lapsed, so it is not claimed here.
+// Every credential is still to be confirmed with Francois, as that file's notes say. The owner confirmed on 3 December 2026 that Athenium has a partnership with SAP, so the introduction may name SAP.
+// No SAP partnership card is shown, because the copy file has none and no programme name or tier has been supplied.
 export const metadata: Metadata = {
   title: "Athenium credentials: SAP BTP recognition and partnerships",
   description:

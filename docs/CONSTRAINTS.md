@@ -16,9 +16,11 @@ The target is to deploy as early as the checks allow. The earlier the better, pr
 
 ## Launch scope
 
-In scope: Home (landing), Solutions, Products, Industries, Insights (Sanity), About and Why Athenium, Contact, the legal pages and privacy notice, the cookie banner, the thank-you page and the 404 page.
+In scope: Home (landing), Solutions, Products, Industries, Insights (Sanity), About and Why Athenium, Credentials, Contact, the legal pages and privacy notice, the cookie banner, the thank-you page and the 404 page.
 
-Held until after launch: Credentials and Careers.
+Credentials moved into launch scope on 3 December 2026 (owner decision, pull request 148), because the About page and the footer link to it. Every credential on it still needs confirmation (GitHub issue 120).
+
+Held until after launch: Careers.
 
 Offerings follow the Tier List in the tracker. Tier 1 offerings get a full page, Tier 2 a short page, Tier 3 a one-line listing. A product page that is blocked ships as a listing.
 
