@@ -60,7 +60,6 @@ const copy: HubCopy = {
           more: rest(
             "Mining operations depend on assets, fuel and spares, and on SAP to account for them. We bring the same SAP and SAP BTP skills to the industry. Our Field Asset Management product tracks assets with location, QR codes and signatures, under role-based access, with a connector to SAP Plant Maintenance. Its first release is live.",
           ),
-          note: "Related products: none with a page yet.",
         },
         {
           title: "FMCG",

@@ -140,6 +140,7 @@ export function ServiceAreaPage({ copy }: { copy: ServiceAreaCopy }) {
       <section className={off() ? "hub-band hub-band--off" : "hub-band"}>
         <div className="hub-wrap">
           <div className="hub-group">
+            <h2 className="hub-sr">Services</h2>
             <p className="hub-eyebrow hub-eyebrow--light">Services</p>
             <ul className="hub-grid sa-first">
               {available.map((s, n) => (
