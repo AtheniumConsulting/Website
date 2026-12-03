@@ -34,7 +34,7 @@ export function SiteFooter() {
                 <Link href="/industries">Industries</Link>
               </li>
               <li>
-                <a href="#">Credentials</a>
+                <Link href="/credentials">Credentials</Link>
               </li>
               <li>
                 <Link href="/insights">Insights</Link>
