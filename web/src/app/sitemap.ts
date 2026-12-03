@@ -23,6 +23,7 @@ const ROUTES = [
   "/industries",
   "/insights",
   "/about",
+  "/credentials",
   "/contact",
 ];
 

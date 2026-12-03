@@ -36,7 +36,7 @@ All paths start at the Lighthouse root, `AgenticAI - The Lighthouse`. It is a sy
 | WSRaaS | `/products/wsraas` | `product.html` | `Products/ATH_WebPage_WSRaaS_v0_1.md`, `Products/ATH_WebPage_WSRaaS_Preview_v0_1.html` | 79 |
 | ePOD | `/products/epod` | `product.html` | `Products/ATH_WebPage_ePOD_v0_1.md`, `Products/ATH_WebPage_ePOD_Preview_v0_1.html` | 80 |
 | Insights hub | `/insights` | `insights-hub.html` | `ATH_WebPage_Insights_v0_1.md`, `ATH_WebPage_Insights_Preview_v0_1.html` | 83 |
-| Credentials (after launch) | `/credentials` | `utility.html` | `ATH_WebPage_Credentials_v0_1.md`, `ATH_WebPage_Credentials_Preview_v0_1.html` | 92 |
+| Credentials (launch, from 3 December 2026) | `/credentials` | `utility.html` | `ATH_WebPage_Credentials_v0_1.md`, `ATH_WebPage_Credentials_Preview_v0_1.html` | 92 |
 
 Pages with no copy yet (Solutions, the service areas, Industries, About, Contact, legal pages, articles) follow the wireframe for their type, and wait for their copy file before they are loaded. Their issues say so.
 
