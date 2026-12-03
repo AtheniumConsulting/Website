@@ -37,6 +37,8 @@ const copy: ServiceAreaCopy = {
   },
   // BTP Enterprise Architecture, ABAP and BTP Factory, EDI Integration and Licensing Advisory have no page at launch (issues 77 and 81,
   // decision T001), so they show as normal cards that are not links, with no grey and no pill (Slade's suggestion, 2 December 2026).
+  // Solution and Technical Design Authority is a plain card too while its page (issue 75) is blocked (owner decision, 3 December 2026).
+  // Add its link back when that page is merged.
   // Link addresses come from the page list (T054). The pages behind them are built under their own issues.
   services: [
     {
@@ -69,8 +71,6 @@ const copy: ServiceAreaCopy = {
       title: "Solution and Technical Design Authority",
       description:
         "Design authority across the scope of your programme, so solution and technical decisions stay consistent.",
-      linkLabel: "View Design Authority",
-      href: "/extend-and-innovate/design-authority",
     },
     {
       title: "ABAP and BTP Factory",
