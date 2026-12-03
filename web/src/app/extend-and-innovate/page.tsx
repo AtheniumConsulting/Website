@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
+import { getArticles } from "@/lib/sanity";
 import { ServiceAreaPage, type ServiceAreaCopy } from "@/components/service-area-page";
 
 // Issue 70. Copy from Web Pages / ATH_PageText_ExtendAndInnovate_T106_v0_1.md (T106), as written.
@@ -97,17 +99,23 @@ const copy: ServiceAreaCopy = {
   relatedProducts: [
     { name: "AOP", href: "/products/aop" },
   ],
-  // Related insights are pulled in automatically once Sanity feeds them. Until then the first article is static, and it links to the
-  // Insights page because the article page does not exist yet.
-  relatedInsights: [
-    { title: "Keeping the core clean: how SAP BTP protects your SAP ERP", href: "/insights" },
-  ],
+  // Related insights come from Sanity at request time (see getRelatedInsights below), so this list starts empty.
+  // The insights cards show only approved articles and are hidden when there are none (owner decision, 3 December 2026).
+  relatedInsights: [],
   closing: {
     line: "Find out how clean your SAP core is, and where to extend next.",
     button: "Book a Clean Core Assessment",
   },
 };
 
-export default function ExtendAndInnovatePage() {
-  return <ServiceAreaPage copy={copy} />;
+async function getRelatedInsights() {
+  "use cache";
+  cacheLife("minutes");
+  const articles = await getArticles(1);
+  return articles.map((a) => ({ title: a.title, href: `/insights/${a.slug}` }));
+}
+
+export default async function ExtendAndInnovatePage() {
+  const relatedInsights = await getRelatedInsights();
+  return <ServiceAreaPage copy={{ ...copy, relatedInsights }} />;
 }
