@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageEffects } from "@/components/page-effects";
 import { cv } from "@/lib/css-vars";
 import { LatestThinking } from "@/components/latest-thinking";
+import { AopRender, WsraasRender, EpodRender } from "@/components/product-renders";
 
 export const metadata: Metadata = {
   title: "Athenium: SAP BTP, S/4HANA and managed SAP support",
@@ -84,16 +85,19 @@ export default function Home() {
             </div>
             <div className="cards">
               <article className="card" data-reveal style={cv({ "--i": 0 })}>
+                <img className="cico" src="/icons/ae-duotone-cloud-sync.svg" alt="" width="56" height="56" />
                 <h3>Move to S/4HANA</h3>
                 <p>We plan and deliver your move to SAP S/4HANA, keeping the core clean so it is ready for what comes next.</p>
                 <Link className="tlink" href="/move-to-s4hana"><span className="u">Explore Move to S/4HANA</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></Link>
               </article>
               <article className="card" data-reveal style={cv({ "--i": 1 })}>
+                <img className="cico" src="/icons/ae-duotone-cloud-network.svg" alt="" width="56" height="56" />
                 <h3>Extend and Innovate</h3>
                 <p>Build what standard SAP does not give you on SAP Business Technology Platform (SAP BTP), beside the core and ready for Business AI.</p>
                 <Link className="tlink" href="/extend-and-innovate"><span className="u">Explore Extend and Innovate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></Link>
               </article>
               <article className="card" data-reveal style={cv({ "--i": 2 })}>
+                <img className="cico" src="/icons/ae-duotone-people-network.svg" alt="" width="56" height="56" />
                 <h3>Run and Support</h3>
                 <p>Managed SAP support from first line to expert level, so your systems stay stable and your core stays clean.</p>
                 <Link className="tlink" href="/run-and-support"><span className="u">Explore Run and Support</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></Link>
@@ -108,17 +112,20 @@ export default function Home() {
               <h2>Our own products, built for SAP landscapes</h2>
             </div>
             <div className="cards">
-              <article className="card" data-reveal style={cv({ "--i": 0 })}>
+              <article className="card has-art" data-reveal style={cv({ "--i": 0 })}>
+                <div className="cart"><AopRender /></div>
                 <h3>AOP</h3>
                 <p>A governed AI platform that assesses your SAP core and shows you what to fix.</p>
                 <Link className="tlink" href="/products/aop"><span className="u">View AOP</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></Link>
               </article>
-              <article className="card" data-reveal style={cv({ "--i": 1 })}>
+              <article className="card has-art" data-reveal style={cv({ "--i": 1 })}>
+                <div className="cart"><WsraasRender /></div>
                 <h3>WSRaaS</h3>
                 <p>Real-time wet stock reconciliation across the whole Tank-to-Bank chain, so losses show up as they happen.</p>
                 <Link className="tlink" href="/products/wsraas"><span className="u">View WSRaaS</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></Link>
               </article>
-              <article className="card" data-reveal style={cv({ "--i": 2 })}>
+              <article className="card has-art" data-reveal style={cv({ "--i": 2 })}>
+                <div className="cart"><EpodRender /></div>
                 <h3>ePOD</h3>
                 <p>Electronic proof of delivery, from dispatch to signature, connected to SAP.</p>
                 <Link className="tlink" href="/products/epod"><span className="u">View ePOD</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></Link>
