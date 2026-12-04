@@ -15,7 +15,9 @@ export function SiteHeader() {
             <nav className="nav" aria-label="Main">
               <Link href="/solutions">Solutions</Link>
               <Link href="/products">Products</Link>
+              <Link href="/industries">Industries</Link>
               <Link href="/about">About</Link>
+              <Link href="/credentials">Credentials</Link>
               <Link href="/insights">Insights</Link>
             </nav>
             <div className="bar-r">
@@ -31,7 +33,9 @@ export function SiteHeader() {
             <nav aria-label="Mobile">
               <Link href="/solutions">Solutions</Link>
               <Link href="/products">Products</Link>
+              <Link href="/industries">Industries</Link>
               <Link href="/about">About</Link>
+              <Link href="/credentials">Credentials</Link>
               <Link href="/insights">Insights</Link>
               <Link href="/contact-us">Talk to us</Link>
             </nav>

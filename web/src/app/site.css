@@ -106,7 +106,7 @@ h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.02em}
 .cta h2{font-size:var(--h2);max-width:16em;margin:0 auto 32px}
 
 .foot{background:var(--black);color:#fff;border-top:1px solid var(--hair-d);padding:64px 0 32px}
-.cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--gut);margin-bottom:48px}
+.cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:var(--gut);margin-bottom:48px}
 .strap{font-family:var(--font-lato),sans-serif;color:rgba(255,255,255,.7);margin-top:16px;font-weight:300}
 .fh{font-family:var(--font-lato),sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.18em;margin-bottom:16px;font-weight:600}
 .foot ul{list-style:none}.foot li a,.foot li span{display:inline-flex;min-height:44px;align-items:center;color:rgba(255,255,255,.75);font-size:14px}.foot li a:hover{color:#fff}
@@ -118,11 +118,11 @@ html[data-rv] [data-reveal].in{opacity:1;transform:none}
 
 @media (max-width:1023px){
  .nav{display:none}.menu-btn{display:inline-flex;align-items:center;justify-content:center}.bar-r .btn{display:none}
- .cards,.ins{grid-template-columns:1fr}.proof{grid-template-columns:repeat(2,1fr);row-gap:48px}.cols{grid-template-columns:1fr 1fr}
+ .cards,.ins{grid-template-columns:1fr}.proof{grid-template-columns:repeat(2,1fr);row-gap:48px}.cols{grid-template-columns:1fr 1fr}.cols>div:first-child{grid-column:1/-1}
  .stage{height:320px}
  .band{padding:64px 0}.sechead{margin-bottom:48px}.card{min-height:0}
 }
-@media (max-width:639px){.hero{padding-top:104px}.logo-img{width:120px}.hero .lede,.why p{font-size:18px}.cols{grid-template-columns:1fr 1fr}.cols>div:first-child,.cols>div:last-child{grid-column:1/-1}.cta{padding:96px 0}}
+@media (max-width:639px){.hero{padding-top:104px}.logo-img{width:120px}.hero .lede,.why p{font-size:18px}.cols{grid-template-columns:1fr 1fr}.cols>div:first-child{grid-column:1/-1}.cta{padding:96px 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero canvas.net,.hero .glow{transform:none!important}html{scroll-behavior:auto}}
 /* option 8 additions */
 .hero{padding-bottom:0}

@@ -26,7 +26,6 @@
 .cp-map {
   margin-top: 32px;
 }
-.cp-map-idle,
 .cp-map-frame {
   display: block;
   width: 100%;
@@ -34,24 +33,11 @@
   border: 1px solid var(--hair);
   border-radius: 8px;
 }
-.cp-map-idle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--white);
-}
-.cp-map-btn {
-  min-height: 44px;
-  border: 0;
-  cursor: pointer;
-  font-family: inherit;
-}
 .cp-map-link {
   margin-top: 8px;
   margin-bottom: 0;
 }
 @media (max-width: 640px) {
-  .cp-map-idle,
   .cp-map-frame {
     height: 300px;
   }
