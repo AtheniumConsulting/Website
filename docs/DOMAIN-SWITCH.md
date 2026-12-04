@@ -13,7 +13,7 @@ Change only two DNS records at xneelo: the one for `athenium.co.za` and the one 
 | Need | Where it is | Status |
 |---|---|---|
 | xneelo control panel login (T142) | Held by Slade. Use the password manager. Never paste it into a chat, an issue or a prompt | In progress |
-| Vercel project `website` | The Vercel team that owns the project, with Root Directory `web` | Exists. Test site is `https://website-plum-chi-79.vercel.app/` |
+| Vercel project `website` | The Vercel team that owns the project, with Root Directory `web` | Exists. Test site is `https://beta-athenium.vercel.app/` |
 | Vercel plan | Hobby today. Pro is needed before launch. The cost is for Claire Kleyn | To raise with Claire |
 | A copy of the current DNS records | Saved in the Lighthouse, 02. Website Content | Not done |
 
@@ -54,7 +54,7 @@ Done when xneelo shows 300 seconds on both records and the old value has run out
 
 ## Step 4: pre-switch checks on the test site
 
-On `https://website-plum-chi-79.vercel.app/`:
+On `https://beta-athenium.vercel.app/`:
 
 - Every row of the Redirect Map that applies returns the right 301 (issues 45 and 48).
 - Every enquiry form sends a test enquiry to the chosen mailbox (T139, issue 42).
