@@ -152,7 +152,7 @@ export default function Home() {
             <h2 data-reveal>Tell us where your SAP landscape needs to go next.</h2>
             <div className="ctawrap">
               <div className="lot lot-ripple" data-lot="ripple" aria-hidden="true"></div>
-              <a className="btn btn-gold" href="#contact">Talk to us{" "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+              <Link className="btn btn-gold" href="/contact-us">Talk to us{" "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></Link>
             </div>
           </div>
         </section>

@@ -74,7 +74,7 @@ const copy: HubCopy = {
   cta: {
     line: "Need something we have not listed? Tell us what you need.",
     button: "Talk to us",
-    href: "#contact",
+    href: "/contact-us",
   },
 };
 

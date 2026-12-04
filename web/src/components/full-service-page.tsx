@@ -37,9 +37,9 @@ export function FullServicePage({ copy }: { copy: FullServiceCopy }) {
           <h1>{copy.headline}</h1>
           <p className="hub-lede">{copy.pitch}</p>
           <p className="sa-heroaction">
-            <a className="hub-btn" href="#contact">
+            <Link className="hub-btn" href="/contact-us">
               {copy.button}
-            </a>
+            </Link>
           </p>
         </div>
       </section>
@@ -126,9 +126,9 @@ export function FullServicePage({ copy }: { copy: FullServiceCopy }) {
         <div className="hub-wrap">
           <h2>{copy.closing.line}</h2>
           <p>
-            <a className="hub-btn" href="#contact">
+            <Link className="hub-btn" href="/contact-us">
               {copy.closing.button}
-            </a>
+            </Link>
           </p>
         </div>
       </section>

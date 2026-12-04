@@ -19,7 +19,7 @@ export function SiteHeader() {
               <Link href="/insights">Insights</Link>
             </nav>
             <div className="bar-r">
-              <a className="btn btn-line" href="#contact">Talk to us</a>
+              <Link className="btn btn-line" href="/contact-us">Talk to us</Link>
               <button className="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 6h16M4 12h16M4 18h16" />
@@ -33,7 +33,7 @@ export function SiteHeader() {
               <Link href="/products">Products</Link>
               <Link href="/about">About</Link>
               <Link href="/insights">Insights</Link>
-              <a href="#contact">Talk to us</a>
+              <Link href="/contact-us">Talk to us</Link>
             </nav>
           </div>
         </div>

@@ -50,7 +50,7 @@ const copy: HubCopy = {
   cta: {
     line: "Have a question about your SAP landscape?",
     button: "Talk to us",
-    href: "#contact",
+    href: "/contact-us",
   },
 };
 

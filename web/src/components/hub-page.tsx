@@ -155,9 +155,9 @@ export function HubPage({ copy }: { copy: HubCopy }) {
         <div className="hub-wrap">
           <h2>{copy.cta.line}</h2>
           <p>
-            <a className="hub-btn" href={copy.cta.href}>
+            <Link className="hub-btn" href={copy.cta.href}>
               {copy.cta.button}
-            </a>
+            </Link>
           </p>
         </div>
       </section>

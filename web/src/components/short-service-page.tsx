@@ -2,6 +2,7 @@ import { stagger } from "@/lib/reveal";
 import { PageEffects } from "./page-effects";
 import "./hub-page.css";
 import "./service-area-page.css";
+import Link from "next/link";
 
 // The short service page (page type 4, short). A short service page supplies only its copy.
 // It is built from the hub page styles (hub-page.css) and the narrow text column from service-area-page.css, so it matches
@@ -34,9 +35,9 @@ export function ShortServicePage({ copy }: { copy: ShortServiceCopy }) {
           <p className="hub-eyebrow hub-eyebrow--dark">{copy.serviceName}</p>
           <h1>{copy.headline}</h1>
           <p className="sa-heroaction">
-            <a className="hub-btn" href="#contact">
+            <Link className="hub-btn" href="/contact-us">
               {copy.button}
-            </a>
+            </Link>
           </p>
         </div>
       </section>
@@ -80,9 +81,9 @@ export function ShortServicePage({ copy }: { copy: ShortServiceCopy }) {
         <div className="hub-wrap">
           <h2>{copy.closing.line}</h2>
           <p>
-            <a className="hub-btn" href="#contact">
+            <Link className="hub-btn" href="/contact-us">
               {copy.closing.button}
-            </a>
+            </Link>
           </p>
         </div>
       </section>
