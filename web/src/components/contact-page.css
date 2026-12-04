@@ -1,0 +1,58 @@
+/*
+  Contact page extras. The layout itself comes from hub-page.css.
+  This file adds only the narrow text column, the spacing under the office details heading,
+  and the 44px tap target of the phone and email links. Every class carries the cp- prefix.
+*/
+
+.cp-narrow {
+  max-width: 808px;
+}
+.cp-body {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+.cp-page .hub-group h2 + .cp-details {
+  margin-top: 24px;
+}
+
+/* The phone and email links keep a 44px tap target. */
+.cp-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* The map. It sits under the office details. The frame is a fixed height so the page does not jump when it loads. */
+.cp-map {
+  margin-top: 32px;
+}
+.cp-map-idle,
+.cp-map-frame {
+  display: block;
+  width: 100%;
+  height: 360px;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+}
+.cp-map-idle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+}
+.cp-map-btn {
+  min-height: 44px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cp-map-link {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+@media (max-width: 640px) {
+  .cp-map-idle,
+  .cp-map-frame {
+    height: 300px;
+  }
+}
