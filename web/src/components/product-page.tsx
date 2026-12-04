@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { stagger } from "@/lib/reveal";
 import { PageEffects } from "./page-effects";
 import "./product-page.css";
+import Link from "next/link";
 
 // The full product page (page type 3). A product page supplies only its copy.
 // Sections follow the product wireframe and the Web Pages preview, in this order:
@@ -241,7 +242,7 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
             <p className="pp-eyebrow">{copy.productName}</p>
             <h1 className="pp-h1">{copy.headline}</h1>
             <p className="pp-lede">{copy.pitch}</p>
-            <a className="pp-btn" href="#contact">{copy.button}</a>
+            <Link className="pp-btn" href="/contact-us">{copy.button}</Link>
           </div>
           {copy.heroLottie ? (
             <div className="pp-heroart" role="img" aria-label={copy.heroAlt}>
@@ -348,7 +349,7 @@ export function ProductPage({ copy }: { copy: ProductCopy }) {
           <p className="pp-ctabtn">
             <span className="pp-ctawrap">
               <span className="lot lot-ripple" data-lot="ripple" aria-hidden="true"></span>
-              <a className="pp-btn" href="#contact">{copy.closing.button}</a>
+              <Link className="pp-btn" href="/contact-us">{copy.closing.button}</Link>
             </span>
           </p>
         </div>

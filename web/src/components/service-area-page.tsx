@@ -113,9 +113,9 @@ export function ServiceAreaPage({ copy }: { copy: ServiceAreaCopy }) {
             <h1>{copy.headline}</h1>
             <p className="hub-lede">{copy.supportingLine}</p>
             <p className="sa-heroaction">
-              <a className="hub-btn" href="#contact">
+              <Link className="hub-btn" href="/contact-us">
                 {copy.button}
-              </a>
+              </Link>
             </p>
           </div>
           {copy.heroLottie ? (
@@ -201,9 +201,9 @@ export function ServiceAreaPage({ copy }: { copy: ServiceAreaCopy }) {
         <div className="hub-wrap">
           <h2>{copy.closing.line}</h2>
           <p>
-            <a className="hub-btn" href="#contact">
+            <Link className="hub-btn" href="/contact-us">
               {copy.closing.button}
-            </a>
+            </Link>
           </p>
         </div>
       </section>

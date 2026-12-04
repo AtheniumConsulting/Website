@@ -132,7 +132,7 @@ export function ArticleView({ article }: { article: Article }) {
         <div className="ar-wrap">
           {article.ctaLine ? <h2>{article.ctaLine}</h2> : null}
           {/* The Contact page does not exist yet (issue #87), so the button goes to the footer anchor. */}
-          <Link className="ar-btn" href="#contact">
+          <Link className="ar-btn" href="/contact-us">
             {article.ctaButton || "Talk to us"}
           </Link>
         </div>

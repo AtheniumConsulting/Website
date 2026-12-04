@@ -142,14 +142,14 @@ export function UtilityPage({ copy }: { copy: UtilityCopy }) {
             {copy.closingRipple ? (
               <span className="hub-ctawrap">
                 <span className="lot lot-ripple" data-lot="ripple" aria-hidden="true"></span>
-                <a className="hub-btn" href="#contact">
+                <Link className="hub-btn" href="/contact-us">
                   {copy.closing.button}
-                </a>
+                </Link>
               </span>
             ) : (
-              <a className="hub-btn" href="#contact">
+              <Link className="hub-btn" href="/contact-us">
                 {copy.closing.button}
-              </a>
+              </Link>
             )}
           </p>
         </div>

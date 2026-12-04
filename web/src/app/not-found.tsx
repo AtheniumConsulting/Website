@@ -22,7 +22,7 @@ export default function NotFound() {
           </p>
           <div className="sp-actions">
             <Link className="sp-button" href="/">Back to home</Link>
-            <Link className="sp-link" href="/#contact">Contact the team</Link>
+            <Link className="sp-link" href="/contact-us">Contact the team</Link>
           </div>
         </div>
       </section>

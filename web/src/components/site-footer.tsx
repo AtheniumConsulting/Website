@@ -48,7 +48,7 @@ export function SiteFooter() {
             <h3 className="fh">Contact</h3>
             <ul>
               <li>
-                <a href="#">Talk to us</a>
+                <Link href="/contact-us">Talk to us</Link>
               </li>
               <li>
                 <span>Office address, telephone and email</span>
