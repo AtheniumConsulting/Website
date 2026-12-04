@@ -33,6 +33,7 @@ async function getArticleCards(): Promise<ArticleCardProps[]> {
     meta: `${formatDate(a.publishDate)} · ${a.readingTime} min read`,
     excerpt: a.standfirst,
     readLabel: "Read article",
+    image: a.headerImage,
   }));
 }
 

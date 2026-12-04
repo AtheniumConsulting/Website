@@ -10,6 +10,8 @@ const client = createClient({
   useCdn: true,
 });
 
+export type HeaderImage = { url: string; width: number; height: number; alt?: string };
+
 export type ArticleCard = {
   title: string;
   slug: string;
@@ -17,12 +19,12 @@ export type ArticleCard = {
   author: string;
   publishDate: string;
   readingTime: number;
+  headerImage?: HeaderImage;
 };
 
 export type ArticleSection = { subheading: string; body: unknown[] };
 
 export type Article = ArticleCard & {
-  headerImage?: { url: string; width: number; height: number; alt?: string };
   servicePillar?: string;
   sections: ArticleSection[];
   keyPoint?: string;
@@ -40,7 +42,8 @@ export function getArticles(limit?: number): Promise<ArticleCard[]> {
   const slice = limit ? `[0...${Math.floor(limit)}]` : "";
   return client.fetch(
     `*[${LIVE}] | order(publishDate desc) ${slice} {
-      title, "slug": slug.current, standfirst, author, publishDate, readingTime
+      title, "slug": slug.current, standfirst, author, publishDate, readingTime,
+      "headerImage": headerImage{ "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height, alt }
     }`,
   );
 }
