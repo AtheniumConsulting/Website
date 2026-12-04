@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { OFFICE } from "@/lib/office-details";
 
 export function SiteFooter() {
   return (
@@ -25,13 +26,27 @@ export function SiteFooter() {
             </ul>
           </div>
           <div>
+            <h3 className="fh">Products</h3>
+            <ul>
+              <li>
+                <Link href="/products/aop">AOP</Link>
+              </li>
+              <li>
+                <Link href="/products/wsraas">WSRaaS</Link>
+              </li>
+              <li>
+                <Link href="/products/epod">ePOD</Link>
+              </li>
+            </ul>
+          </div>
+          <div>
             <h3 className="fh">Company</h3>
             <ul>
               <li>
-                <Link href="/about">About</Link>
+                <Link href="/industries">Industries</Link>
               </li>
               <li>
-                <Link href="/industries">Industries</Link>
+                <Link href="/about">About</Link>
               </li>
               <li>
                 <Link href="/credentials">Credentials</Link>
@@ -39,9 +54,7 @@ export function SiteFooter() {
               <li>
                 <Link href="/insights">Insights</Link>
               </li>
-              <li>
-                <a href="#">Careers</a>
-              </li>
+              {/* Careers is hidden until the page exists after launch (issue 93). */}
             </ul>
           </div>
           <div id="contact">
@@ -51,13 +64,19 @@ export function SiteFooter() {
                 <Link href="/contact-us">Talk to us</Link>
               </li>
               <li>
-                <span>Office address, telephone and email</span>
+                <span>{OFFICE.address}</span>
+              </li>
+              <li>
+                <a href={OFFICE.phoneHref}>{OFFICE.phone}</a>
+              </li>
+              <li>
+                <a href={OFFICE.emailHref}>{OFFICE.email}</a>
               </li>
             </ul>
           </div>
         </div>
         <div className="legal">
-          <span>Copyright line</span>
+          <span>&copy; 2026 Athenium</span>
           <nav aria-label="Legal">
             <a href="#">Privacy notice</a>
             <a href="#">PAIA and POPIA manual</a>
