@@ -24,7 +24,7 @@ const ROUTES = [
   "/insights",
   "/about",
   "/credentials",
-  "/contact",
+  "/contact-us",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
