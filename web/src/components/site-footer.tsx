@@ -78,9 +78,7 @@ export function SiteFooter() {
         <div className="legal">
           <span>&copy; 2026 Athenium</span>
           <nav aria-label="Legal">
-            <a href="#">Privacy notice</a>
             <a href="#">PAIA and POPIA manual</a>
-            <a href="#">Website terms</a>
           </nav>
         </div>
       </div>
